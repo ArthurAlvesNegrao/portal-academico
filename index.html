@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Acadêmico — Arthur</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --txt:#e8eaed; --mut:#9aa3b2; --acc:#3fb950; --acc2:#2f9e44;
+    --warn:#f0b429; --bad:#f85149; --info:#58a6ff;
+    --r:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+  header{display:flex;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0;font-weight:600}
+  header h1 span{color:var(--acc)}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav button{background:none;border:0;color:var(--mut);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+  nav button:hover{background:var(--panel)}
+  nav button.on{background:var(--panel2);color:var(--txt)}
+  .upd{margin-left:auto;color:var(--mut);font-size:13px}
+  main{max-width:1150px;margin:0 auto;padding:24px}
+  section{display:none} section.on{display:block}
+  h2{font-size:20px;margin:0 0 4px} .sub{color:var(--mut);margin:0 0 20px;font-size:14px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .card h3{margin:0 0 8px;font-size:15px}
+  .kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:20px}
+  .kpi .n{font-size:28px;font-weight:600} .kpi .l{color:var(--mut);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:500}
+  .pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+  .alta{color:var(--bad);border-color:#5a2a2a}.media{color:var(--warn);border-color:#5a4a1a}.baixa{color:var(--mut)}
+  .ok{color:var(--acc)}.ruim{color:var(--bad)}.atencao{color:var(--warn)}
+  input,select,textarea{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 9px;font:inherit}
+  input[type=number]{width:72px}
+  button.b{background:var(--acc2);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+  button.g{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .notas-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .notas-row label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}
+  .res{margin-top:8px;font-size:14px}
+  .lock{max-width:420px;margin:30px auto;text-align:center}
+  .muted{color:var(--mut)} .small{font-size:13px}
+  a{color:var(--info)}
+  .task{display:grid;grid-template-columns:1fr auto;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .task:last-child{border:0}
+  .task .t{font-weight:500}.task .m{color:var(--mut);font-size:13px}
+  .done .t{text-decoration:line-through;color:var(--mut)}
+  iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+  .aviso{background:#2a2310;border:1px solid #5a4a1a;color:var(--warn);padding:10px 12px;border-radius:8px;margin-bottom:14px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Portal <span>Acadêmico</span></h1>
+  <nav id="nav">
+    <button data-s="inicio" class="on">Início</button>
+    <button data-s="notas">Notas & Simulador</button>
+    <button data-s="tarefas">Tarefas</button>
+    <button data-s="projetos">Projetos</button>
+    <button data-s="agenda">Agenda</button>
+    <button data-s="arquivos">Arquivos</button>
+  </nav>
+  <div class="upd" id="upd">—</div>
+</header>
+
+<main>
+  <!-- INÍCIO -->
+  <section id="inicio" class="on">
+    <h2>Olá, Arthur</h2>
+    <p class="sub">Engenharia Elétrica — IFSP Campinas · média para aprovação: <b>6,0</b> · frequência mínima: <b>75%</b></p>
+    <div id="avisos"></div>
+    <div class="kpis">
+      <div class="card kpi"><div class="n" id="k-disc">—</div><div class="l">disciplinas no semestre</div></div>
+      <div class="card kpi"><div class="n" id="k-risco">—</div><div class="l">abaixo da média 6</div></div>
+      <div class="card kpi"><div class="n" id="k-tar">—</div><div class="l">tarefas abertas</div></div>
+      <div class="card kpi"><div class="n" id="k-prox">—</div><div class="l">próximo prazo</div></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Próximas entregas</h3><div id="ini-tarefas" class="small muted">—</div></div>
+      <div class="card"><h3>Situação das disciplinas</h3><div id="ini-notas" class="small muted">—</div></div>
+    </div>
+  </section>
+
+  <!-- NOTAS -->
+  <section id="notas">
+    <h2>Notas & Simulador</h2>
+    <p class="sub">Notas reais do SUAP (atualizadas a cada 30 min). Mude qualquer valor para simular — o real não é alterado.</p>
+    <div id="lockbox"></div>
+    <div class="row" style="margin-bottom:14px">
+      <label class="small muted">Média para passar <input type="number" id="meta" value="6" step="0.5" min="0" max="10"></label>
+      <button class="g" id="reset-sim">Voltar às notas reais</button>
+      <button class="g" id="add-disc">+ Disciplina manual</button>
+    </div>
+    <div class="grid" id="sim"></div>
+  </section>
+
+  <!-- TAREFAS -->
+  <section id="tarefas">
+    <h2>Tarefas</h2>
+    <p class="sub">Junta as tarefas do Moodle (automático) com as suas (arquivo <code>data/tarefas.json</code> + as que você criar aqui).</p>
+    <div class="card" style="margin-bottom:14px">
+      <div class="row">
+        <input id="nt-tit" placeholder="Nova tarefa" style="flex:1;min-width:180px">
+        <input id="nt-mat" placeholder="Matéria" style="width:160px">
+        <input id="nt-prazo" type="datetime-local">
+        <select id="nt-pri"><option value="alta">Alta</option><option value="media" selected>Média</option><option value="baixa">Baixa</option></select>
+        <input id="nt-arq" placeholder="Link do arquivo (opcional)" style="width:200px">
+        <button class="b" id="nt-add">Adicionar</button>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <select id="f-ord"><option value="pri">Ordenar por prioridade</option><option value="prazo">Ordenar por prazo</option></select>
+      <label class="small muted"><input type="checkbox" id="f-feitas"> mostrar concluídas</label>
+    </div>
+    <div class="card" id="lista-tarefas">—</div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <h2>Projetos</h2>
+    <p class="sub">Arquivo <code>data/projetos.json</code>.</p>
+    <div class="grid" id="lista-projetos"></div>
+  </section>
+
+  <!-- AGENDA -->
+  <section id="agenda">
+    <h2>Agenda</h2>
+    <p class="sub">Sua Google Agenda (aparece se você estiver logado no Google neste navegador).</p>
+    <div class="row" style="margin-bottom:12px">
+      <input id="cal-id" placeholder="seu-email@gmail.com" style="width:280px">
+      <button class="g" id="cal-salvar">Salvar</button>
+      <a href="https://calendar.google.com/" target="_blank" rel="noopener">Abrir Google Agenda ↗</a>
+    </div>
+    <div id="cal"></div>
+  </section>
+
+  <!-- ARQUIVOS -->
+  <section id="arquivos">
+    <h2>Arquivos & Links</h2>
+    <p class="sub">Arquivo <code>data/links.json</code>. Pastas no PC: <code>Documentos\2026\6 Semestre\&lt;Matéria&gt;</code>. Cursos do Moodle entram aqui sozinhos.</p>
+    <div class="grid" id="lista-links"></div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const LS = {
+  get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+const fmt = v => v==null||isNaN(v) ? '–' : Number(v).toFixed(1).replace('.',',');
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PRI = {alta:0, media:1, baixa:2};
+const DISC_PADRAO = ["Eletromagnetismo","Sistemas de Controle","Processamento Digital de Sinais","Eletrônica Digital 2","Equações Diferenciais Ordinárias","Projeto de Controle da Potência","Projeto de Eletrônica de Potência e Controle","Instrumentação e Controle","Projeto de Empreendedorismo 1"];
+
+let ACAD = null, TAREFAS = [], PROJ = [], LINKS = [];
+
+/* navegação */
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
+  location.hash=b.dataset.s;
+});
+if(location.hash){const b=document.querySelector(`#nav button[data-s="${location.hash.slice(1)}"]`);b&&b.click();}
+
+/* carregar JSON */
+async function j(url){try{const r=await fetch(url+'?t='+Date.now());return r.ok?r.json():null}catch{return null}}
+
+/* criptografia (mesmo formato do script Python) */
+const b64 = s => Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decifrar(enc, senha){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(enc.salt),iterations:enc.iter||200000,hash:'SHA-256'}, base, {name:'AES-GCM',length:256}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(enc.iv)}, key, b64(enc.data));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+async function carregarAcad(enc){
+  const box=$('#lockbox');
+  if(!enc){ box.innerHTML='<div class="aviso">Ainda não há notas do SUAP (o verificador ainda não rodou). O simulador funciona com disciplinas manuais.</div>'; return; }
+  const salva = LS.get('portal-senha',null);
+  if(salva){ try{ ACAD = await decifrar(enc,salva); box.innerHTML=''; return; }catch{ LS.set('portal-senha',null);} }
+  box.innerHTML=`<div class="card lock"><h3>🔒 Notas protegidas</h3><p class="small muted">Digite a senha do portal (o secret PORTAL_SENHA).</p>
+    <div class="row" style="justify-content:center"><input type="password" id="pw" placeholder="Senha"><button class="b" id="pw-ok">Abrir</button></div>
+    <label class="small muted"><input type="checkbox" id="pw-lem" checked> lembrar neste navegador</label><div id="pw-err" class="small ruim"></div></div>`;
+  return new Promise(res=>{
+    const go=async()=>{try{ACAD=await decifrar(enc,$('#pw').value); if($('#pw-lem').checked) LS.set('portal-senha',$('#pw').value); box.innerHTML=''; res();}catch{ $('#pw-err').textContent='Senha errada.'; }};
+    $('#pw-ok').onclick=go; $('#pw').onkeydown=e=>e.key==='Enter'&&go();
+  });
+}
+
+/* ---------- SIMULADOR ---------- */
+function disciplinasBase(){
+  const reais = ACAD?.suap?.disciplinas || [];
+  const manuais = LS.get('disc-manuais', reais.length?[]:DISC_PADRAO.map(n=>({nome:n,notas:[{etapa:'N1',valor:null},{etapa:'N2',valor:null}]})));
+  return [...reais.map(d=>({...d,real:true})), ...manuais.map(d=>({...d,real:false}))];
+}
+function renderSim(){
+  const meta = parseFloat($('#meta').value)||6;
+  const sim = LS.get('sim',{});
+  const html = disciplinasBase().map((d,i)=>{
+    const key=d.nome, s=sim[key]||{};
+    const notas=(d.notas&&d.notas.length?d.notas:[{etapa:'N1',valor:null},{etapa:'N2',valor:null}]).map((n,k)=>({
+      etapa:n.etapa, real:n.valor, valor: s.v?.[k]!==undefined ? s.v[k] : n.valor, peso: s.p?.[k] ?? 1
+    }));
+    const preench = notas.filter(n=>n.valor!=null&&n.valor!=='');
+    const somaP = notas.reduce((a,n)=>a+(+n.peso||0),0)||1;
+    const somaFeita = preench.reduce((a,n)=>a+(+n.valor)*(+n.peso||0),0);
+    const pesoFalta = notas.filter(n=>n.valor==null||n.valor==='').reduce((a,n)=>a+(+n.peso||0),0);
+    const mediaAtual = preench.length===notas.length ? somaFeita/somaP : null;
+    let res;
+    if(mediaAtual!=null){
+      res = mediaAtual>=meta ? `<span class="ok">✔ Média ${fmt(mediaAtual)} — aprovado</span>` : `<span class="ruim">✖ Média ${fmt(mediaAtual)} — faltam ${fmt(meta-mediaAtual)} pontos na média</span>`;
+    }else{
+      const precisa=(meta*somaP-somaFeita)/(pesoFalta||1);
+      res = precisa<=0 ? `<span class="ok">✔ Já garantiu a média ${fmt(meta)}</span>`
+          : precisa>10 ? `<span class="ruim">✖ Precisaria de ${fmt(precisa)} nas que faltam (impossível sem recuperação)</span>`
+          : `<span class="${precisa>7?'atencao':'ok'}">Precisa de <b>${fmt(precisa)}</b> em cada nota que falta</span>`;
+    }
+    const freq = d.frequencia!=null ? `<span class="${d.frequencia<75?'ruim':'muted'}">Freq. ${fmt(d.frequencia)}%${d.faltas!=null?` · ${d.faltas} faltas`:''}</span>` : '';
+    return `<div class="card" data-i="${i}" data-n="${esc(key)}">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(d.nome)}</h3>
+        <span class="pill">${d.real?'SUAP':'manual'}</span></div>
+      <div class="small">${freq} ${d.situacao?`<span class="muted">· ${esc(d.situacao)}</span>`:''}</div>
+      <div class="notas-row">${notas.map((n,k)=>`
+        <label>${esc(n.etapa)}${n.real!=null&&n.valor!=n.real?` <span class="atencao">(real ${fmt(n.real)})</span>`:''}
+          <input type="number" step="0.1" min="0" max="10" data-k="${k}" data-t="v" value="${n.valor??''}" placeholder="?">
+          <span>peso <input type="number" step="1" min="0" data-k="${k}" data-t="p" value="${n.peso}" style="width:52px"></span>
+        </label>`).join('')}
+        ${!d.real?`<label>&nbsp;<button class="g" data-act="addn">+ nota</button></label>`:''}
+      </div>
+      <div class="res">${res}</div>
+      ${!d.real?`<button class="g small" data-act="del" style="margin-top:8px">remover</button>`:''}
+    </div>`;
+  }).join('');
+  $('#sim').innerHTML = html || '<p class="muted">Sem disciplinas.</p>';
+}
+$('#sim').addEventListener('change',e=>{
+  const inp=e.target; if(inp.tagName!=='INPUT')return;
+  const card=inp.closest('.card'), key=card.dataset.n, sim=LS.get('sim',{});
+  sim[key]=sim[key]||{v:{},p:{}};
+  const v=inp.value===''?null:parseFloat(inp.value);
+  sim[key][inp.dataset.t][inp.dataset.k]= inp.dataset.t==='p' ? (v??0) : v;
+  LS.set('sim',sim); renderSim(); renderInicio();
+});
+$('#sim').addEventListener('click',e=>{
+  const act=e.target.dataset.act; if(!act)return;
+  const card=e.target.closest('.card'), nome=card.dataset.n;
+  let man=LS.get('disc-manuais',null)??disciplinasBase().filter(d=>!d.real);
+  const d=man.find(x=>x.nome===nome); if(!d)return;
+  if(act==='addn') d.notas.push({etapa:'N'+(d.notas.length+1),valor:null});
+  if(act==='del') man=man.filter(x=>x!==d);
+  LS.set('disc-manuais',man); renderSim();
+});
+$('#meta').onchange=()=>{renderSim();renderInicio();};
+$('#reset-sim').onclick=()=>{LS.set('sim',{});renderSim();renderInicio();};
+$('#add-disc').onclick=()=>{
+  const n=prompt('Nome da disciplina'); if(!n)return;
+  const man=LS.get('disc-manuais',null)??disciplinasBase().filter(d=>!d.real);
+  man.push({nome:n,notas:[{etapa:'N1',valor:null},{etapa:'N2',valor:null}]}); LS.set('disc-manuais',man); renderSim();
+};
+
+/* ---------- TAREFAS ---------- */
+function todasTarefas(){
+  const feitas=LS.get('tarefas-feitas',{});
+  const locais=LS.get('tarefas-locais',[]);
+  const moodle=(ACAD?.moodle?.tarefas||[]).map(t=>({titulo:t.nome,materia:t.curso,prazo:new Date(t.prazo*1000).toISOString(),prioridade:'media',arquivo:t.url,origem:'Moodle',id:'m'+t.id}));
+  const arq=TAREFAS.map((t,i)=>({...t,origem:'Plano',id:'a'+i+t.titulo}));
+  const loc=locais.map((t,i)=>({...t,origem:'Meu',id:'l'+t.criado}));
+  return [...arq,...loc,...moodle].map(t=>({...t,feita: feitas[t.id]??(t.status==='feito')}));
+}
+function prazoTxt(p){ if(!p)return 'sem prazo'; const d=new Date(p), h=(d-Date.now())/36e5;
+  const s=d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  return h<0?`<span class="ruim">atrasada · ${s}</span>`:h<48?`<span class="atencao">${s}</span>`:s; }
+function renderTarefas(){
+  const ord=$('#f-ord').value, ver=$('#f-feitas').checked;
+  let l=todasTarefas().filter(t=>ver||!t.feita);
+  l.sort((a,b)=> ord==='pri' ? (PRI[a.prioridade]-PRI[b.prioridade]) || (new Date(a.prazo||8.64e15)-new Date(b.prazo||8.64e15))
+                             : (new Date(a.prazo||8.64e15)-new Date(b.prazo||8.64e15)));
+  $('#lista-tarefas').innerHTML = l.length ? l.map(t=>`<div class="task ${t.feita?'done':''}">
+    <div><div class="t"><input type="checkbox" data-id="${esc(t.id)}" ${t.feita?'checked':''}> ${esc(t.titulo)}</div>
+      <div class="m">${esc(t.materia||'')} · ${prazoTxt(t.prazo)} · <span class="pill">${t.origem}</span>
+      ${t.arquivo?` · <a href="${esc(t.arquivo)}" target="_blank" rel="noopener">arquivo ↗</a>`:''}${t.obs?` · ${esc(t.obs)}`:''}</div></div>
+    <div><span class="pill ${t.prioridade}">${t.prioridade}</span></div></div>`).join('') : '<p class="muted">Nada pendente 🎉</p>';
+}
+$('#lista-tarefas').addEventListener('change',e=>{const f=LS.get('tarefas-feitas',{});f[e.target.dataset.id]=e.target.checked;LS.set('tarefas-feitas',f);renderTarefas();renderInicio();});
+$('#f-ord').onchange=renderTarefas; $('#f-feitas').onchange=renderTarefas;
+$('#nt-add').onclick=()=>{
+  const t={titulo:$('#nt-tit').value.trim(),materia:$('#nt-mat').value.trim(),prazo:$('#nt-prazo').value,prioridade:$('#nt-pri').value,arquivo:$('#nt-arq').value.trim(),criado:Date.now()};
+  if(!t.titulo)return; const l=LS.get('tarefas-locais',[]); l.push(t); LS.set('tarefas-locais',l);
+  ['#nt-tit','#nt-mat','#nt-prazo','#nt-arq'].forEach(s=>$(s).value=''); renderTarefas(); renderInicio();
+};
+
+/* ---------- PROJETOS / LINKS / AGENDA ---------- */
+function renderProjetos(){
+  $('#lista-projetos').innerHTML=PROJ.map(p=>`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(p.nome)}</h3><span class="pill">${esc(p.status)}</span></div>
+    <div class="small muted">${esc(p.area)}</div><p class="small">${esc(p.descricao)}</p>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">abrir ↗</a>`:''}</div>`).join('');
+}
+function renderLinks(){
+  const cursos=(ACAD?.moodle?.cursos||[]).map(c=>({nome:c.nome,url:c.url,grupo:'Cursos no Moodle'}));
+  const all=[...LINKS,...cursos], grupos={};
+  all.forEach(l=>(grupos[l.grupo]=grupos[l.grupo]||[]).push(l));
+  $('#lista-links').innerHTML=Object.entries(grupos).map(([g,ls])=>`<div class="card"><h3>${esc(g)}</h3>${ls.map(l=>`<div><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.nome)} ↗</a></div>`).join('')}</div>`).join('');
+}
+function renderAgenda(){
+  const id=LS.get('cal-id','');
+  $('#cal-id').value=id;
+  $('#cal').innerHTML= id ? `<iframe src="https://calendar.google.com/calendar/embed?src=${encodeURIComponent(id)}&ctz=America%2FSao_Paulo&mode=WEEK&hl=pt_BR"></iframe>`
+    : '<p class="muted">Coloque o e-mail da sua agenda do Google acima.</p>';
+}
+$('#cal-salvar').onclick=()=>{LS.set('cal-id',$('#cal-id').value.trim());renderAgenda();};
+
+/* ---------- INÍCIO ---------- */
+function renderInicio(){
+  const meta=parseFloat($('#meta').value)||6;
+  const disc=ACAD?.suap?.disciplinas||[];
+  $('#k-disc').textContent=disc.length||'—';
+  const risco=disc.filter(d=>d.media!=null&&d.media<meta);
+  $('#k-risco').textContent=disc.length?risco.length:'—';
+  const abertas=todasTarefas().filter(t=>!t.feita).sort((a,b)=>new Date(a.prazo||8.64e15)-new Date(b.prazo||8.64e15));
+  $('#k-tar').textContent=abertas.length;
+  const prox=abertas.find(t=>t.prazo&&new Date(t.prazo)>Date.now());
+  $('#k-prox').textContent=prox?new Date(prox.prazo).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—';
+  $('#ini-tarefas').innerHTML=abertas.slice(0,6).map(t=>`<div>• <b>${esc(t.titulo)}</b> <span class="muted">— ${prazoTxt(t.prazo)}</span></div>`).join('')||'Nada pendente.';
+  $('#ini-notas').innerHTML=disc.length?`<table><tr><th>Disciplina</th><th>Média</th><th>Freq.</th></tr>${disc.map(d=>`<tr><td>${esc(d.nome)}</td>
+    <td class="${d.media==null?'muted':d.media>=meta?'ok':'ruim'}">${fmt(d.media)}</td><td class="${d.frequencia!=null&&d.frequencia<75?'ruim':''}">${d.frequencia!=null?fmt(d.frequencia)+'%':'–'}</td></tr>`).join('')}</table>`
+    :'Notas aparecem aqui depois que o verificador rodar e você abrir com a senha (aba Notas).';
+  $('#avisos').innerHTML=(ACAD?.avisos||[]).map(a=>`<div class="aviso">⚠️ ${esc(a)}</div>`).join('');
+  $('#upd').textContent=ACAD?.atualizado_em?`SUAP/Moodle: ${ACAD.atualizado_em}`:'aguardando primeira atualização';
+}
+
+/* ---------- start ---------- */
+(async()=>{
+  const [enc,t,p,l]=await Promise.all([j('data/academico.enc.json'),j('data/tarefas.json'),j('data/projetos.json'),j('data/links.json')]);
+  TAREFAS=t?.tarefas||[]; PROJ=p?.projetos||[]; LINKS=l?.links||[];
+  renderProjetos(); renderAgenda(); renderTarefas(); renderLinks(); renderSim(); renderInicio();
+  await carregarAcad(enc);
+  renderTarefas(); renderLinks(); renderSim(); renderInicio();
+})();
+</script>
+</body>
+</html>

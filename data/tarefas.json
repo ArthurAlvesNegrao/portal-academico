@@ -1,0 +1,8 @@
+{
+  "tarefas": [
+    {"titulo": "Vídeo de PDS", "materia": "PDS", "prazo": "2026-12-06T18:00", "prioridade": "alta", "status": "a fazer", "arquivo": "", "obs": "A parte que mais vai demorar"},
+    {"titulo": "Relatório da Estufa Inteligente", "materia": "Instrumentação e Controle", "prazo": "2026-12-06T19:30", "prioridade": "alta", "status": "em andamento", "arquivo": "", "obs": "Colega cuidando da redação; revisar a base"},
+    {"titulo": "Conferir vídeo do experimento de Hertz", "materia": "Eletromagnetismo", "prazo": "2026-12-06T20:00", "prioridade": "media", "status": "a fazer", "arquivo": "", "obs": "Perguntar ao amigo se o vídeo ficou pronto"},
+    {"titulo": "Restaurar servidor KiCad MCP", "materia": "Pessoal", "prazo": "2026-12-07T12:00", "prioridade": "baixa", "status": "a fazer", "arquivo": "", "obs": "Backup no pendrive"}
+  ]
+}

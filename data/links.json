@@ -1,0 +1,8 @@
+{
+  "links": [
+    {"nome": "Moodle IFSP Campinas", "url": "https://moodle.cmp.ifsp.edu.br/my/courses.php", "grupo": "Sistemas"},
+    {"nome": "SUAP", "url": "https://suap.ifsp.edu.br/", "grupo": "Sistemas"},
+    {"nome": "Google Agenda", "url": "https://calendar.google.com/", "grupo": "Sistemas"},
+    {"nome": "Google Drive", "url": "https://drive.google.com/", "grupo": "Arquivos"}
+  ]
+}

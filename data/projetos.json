@@ -1,0 +1,10 @@
+{
+  "projetos": [
+    {"nome": "Estufa Inteligente", "area": "Instrumentação e Controle", "status": "em andamento", "descricao": "ESP32 + PT100/MAX31865 + SHT31, placa no KiCad, Mostra de Projetos.", "link": ""},
+    {"nome": "KiPCB", "area": "Empreendedorismo PE1", "status": "em andamento", "descricao": "Prototipagem rápida de PCB — Canvas e Plano de Validação do MVP.", "link": ""},
+    {"nome": "Projeto 2 — Boost ACMC", "area": "Projeto de Controle da Potência", "status": "em andamento", "descricao": "Controle por corrente média, Simulink e ensaios (grupo G02).", "link": ""},
+    {"nome": "Jogo das Cores e projetos ESP32", "area": "Extensão", "status": "em andamento", "descricao": "Jogo das Cores, Monitor de Libras, Piano de Areia, Sensor de Força.", "link": ""},
+    {"nome": "IA para projeto de PCB", "area": "Pessoal", "status": "ideia", "descricao": "Programa local ligado ao KiCad com regras de engenharia.", "link": ""},
+    {"nome": "Portal acadêmico", "area": "Pessoal", "status": "em andamento", "descricao": "Este site.", "link": ""}
+  ]
+}
