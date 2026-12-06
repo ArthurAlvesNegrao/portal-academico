@@ -1,0 +1,9 @@
+{
+ "verificado_em": "06/12/2026 11:14",
+ "suap_ok": false,
+ "moodle_ok": false,
+ "avisos": [
+  "suap: 404 Client Error: Not Found for url: https://suap.ifsp.edu.br/api/v2/minhas-informacoes/meus-periodos-letivos/",
+  "Moodle recusou o login automático: Nome de usuário ou senha errados. Por favor tente outra vez."
+ ]
+}
