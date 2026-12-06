@@ -127,6 +127,128 @@ def suap_diarios(tok, ano, per):
     return out
 
 
+# ---------- SUAP (API nova: /api/ensino) ----------
+ESTRUTURA = {}  # só nomes de campos (sem valores) -> vai pro status.json público
+
+
+def _keys(x):
+    x = _lista(x) if isinstance(x, dict) and ("results" in x or "data" in x) else x
+    item = x[0] if isinstance(x, list) and x else x
+    if not isinstance(item, dict):
+        return type(item).__name__
+    return {k: (_keys(v) if isinstance(v, (dict, list)) else type(v).__name__) for k, v in item.items()}
+
+
+def _pega(d, *nomes):
+    for n in nomes:
+        if isinstance(d, dict) and d.get(n) not in (None, ""):
+            return d[n]
+    return None
+
+
+def suap_token2(user, pwd):
+    for url, corpo in ((f"{SUAP}/api/token/pair", {"username": user, "password": pwd}),
+                       (f"{SUAP}/api/v2/autenticacao/token/", {"username": user, "password": pwd})):
+        try:
+            r = S.post(url, json=corpo, timeout=30)
+            if r.ok:
+                j = r.json()
+                t = j.get("access") or j.get("token")
+                if t:
+                    return t
+        except Exception:
+            pass
+    raise RuntimeError("SUAP recusou o login (usuário/senha?)")
+
+
+def suap_ensino():
+    user, pwd = env("SUAP_USUARIO"), env("SUAP_SENHA")
+    if not (user and pwd):
+        return None, "SUAP sem usuário/senha configurados"
+    tok = suap_token2(user, pwd)
+    ano, per = env("SUAP_ANO"), env("SUAP_PERIODO")
+    if not (ano and per):
+        periodos = _lista(suap_get("/api/ensino/meus-periodos-letivos/", tok))
+        ESTRUTURA["periodos"] = _keys(periodos)
+        ult = periodos[-1] if periodos else {}
+        if isinstance(ult, str):
+            ano, per = ult.replace("/", ".").split(".")[:2]
+        else:
+            ano = _pega(ult, "ano_letivo", "ano")
+            per = _pega(ult, "periodo_letivo", "periodo")
+            if ano is None and isinstance(_pega(ult, "descricao", "periodo_letivo_str"), str):
+                ano, per = str(_pega(ult, "descricao", "periodo_letivo_str")).replace("/", ".").split(".")[:2]
+    discs = _lista(suap_get(f"/api/ensino/disciplinas/{ano}.{per}/", tok))
+    ESTRUTURA["disciplinas"] = _keys(discs)
+    try:
+        diarios = _lista(suap_get(f"/api/ensino/diarios/{ano}.{per}/?page=1", tok))
+        ESTRUTURA["diarios"] = _keys(diarios)
+    except Exception as e:
+        diarios = []
+        ESTRUTURA["diarios_erro"] = str(e)[:200]
+    por_cod = {}
+    for g in diarios:
+        cod = str(_pega(g, "codigo_diario", "codigo", "id") or "")
+        profs = _pega(g, "professores") or []
+        locais = _pega(g, "locais_de_aula", "locais", "local") or []
+        por_cod[cod] = {
+            "professores": [p.get("nome") if isinstance(p, dict) else str(p) for p in _lista(profs)] if not isinstance(profs, str) else [profs],
+            "locais": [l if isinstance(l, str) else str(_pega(l, "descricao", "nome") or l) for l in _lista(locais)] if not isinstance(locais, str) else [locais],
+            "horarios": _pega(g, "horarios_de_aula", "horarios"),
+        }
+    out = []
+    primeira_etapa = True
+    for d in discs:
+        sit = str(_pega(d, "situacao", "situacao_display") or "").lower()
+        if sit and "cursando" not in sit and any("cursando" in str(_pega(x, "situacao") or "").lower() for x in discs):
+            continue
+        cod = _pega(d, "codigo_diario", "diario", "codigo")
+        notas = []
+        for k in sorted(d):
+            if k.startswith("nota_etapa_"):
+                notas.append({"etapa": k.replace("nota_etapa_", "N"), "valor": _num(d[k])})
+        etapas_api = _pega(d, "etapas")
+        if not notas and isinstance(etapas_api, list):
+            for i, e in enumerate(etapas_api, 1):
+                notas.append({"etapa": f"N{i}", "valor": _num(_pega(e, "nota", "media"))})
+        avals = None
+        did = _pega(d, "id")
+        if did is not None:
+            try:
+                ej = suap_get(f"/api/ensino/disciplinas/{did}/etapas/", tok)
+                if primeira_etapa:
+                    ESTRUTURA["etapas"] = _keys(ej); primeira_etapa = False
+                avals = ej
+            except Exception as e:
+                ESTRUTURA["etapas_erro"] = str(e)[:200]
+        dg = por_cod.get(str(cod), {})
+        out.append({
+            "codigo": cod,
+            "nome": _pega(d, "disciplina", "descricao", "nome", "componente_curricular") or "Disciplina",
+            "notas": notas,
+            "media": _num(_pega(d, "media_final_disciplina", "media_disciplina", "media")),
+            "faltas": _pega(d, "numero_faltas", "total_faltas", "faltas"),
+            "frequencia": _num(_pega(d, "percentual_carga_horaria_frequentada", "percentual_frequencia", "frequencia")),
+            "carga_horaria": _pega(d, "carga_horaria", "total_aulas_previstas", "aulas_previstas"),
+            "carga_horaria_cumprida": _pega(d, "carga_horaria_cumprida", "total_aulas_cumpridas", "aulas_cumpridas"),
+            "situacao": _pega(d, "situacao", "situacao_display"),
+            "avaliacoes": avals,
+            "diario": dg,
+        })
+    return {"ano": ano, "periodo": per, "disciplinas": out}, None
+
+
+def suap_auto():
+    try:
+        return suap_ensino()
+    except Exception as e:
+        ESTRUTURA["ensino_erro"] = str(e)[:300]
+        try:
+            return suap_boletim()
+        except Exception as e2:
+            return None, f"suap: {e} | v2: {e2}"
+
+
 def suap_boletim():
     user, pwd = env("SUAP_USUARIO"), env("SUAP_SENHA")
     if not (user and pwd):
@@ -173,16 +295,25 @@ def suap_boletim():
 
 # ---------------- Moodle ----------------
 def moodle():
+    tok = env("MOODLE_TOKEN")
+    if tok:
+        return moodle_dados(tok)
     user = env("MOODLE_USUARIO", env("SUAP_USUARIO"))
     pwd = env("MOODLE_SENHA", env("SUAP_SENHA"))
     if not (user and pwd):
         return None, "Moodle sem usuário/senha"
-    r = S.post(f"{MOODLE}/login/token.php",
-               data={"username": user, "password": pwd, "service": "moodle_mobile_app"}, timeout=30).json()
+    for u in dict.fromkeys([user, user.lower(), user.upper()]):
+        r = S.post(f"{MOODLE}/login/token.php",
+                   data={"username": u, "password": pwd, "service": "moodle_mobile_app"}, timeout=30).json()
+        if "token" in r:
+            break
     if "token" not in r:
-        return None, f"Moodle recusou o login automático: {r.get('error', r)}"
-    tok = r["token"]
+        return None, ("Moodle usa login pelo SUAP: crie o secret MOODLE_TOKEN (veja LEIA_ME). "
+                      f"Resposta: {r.get('error', r)}")
+    return moodle_dados(r["token"])
 
+
+def moodle_dados(tok):
     def ws(fn, **params):
         p = {"wstoken": tok, "wsfunction": fn, "moodlewsrestformat": "json", **params}
         return S.post(f"{MOODLE}/webservice/rest/server.php", data=p, timeout=60).json()
@@ -258,7 +389,7 @@ def main():
             print("Não consegui abrir o arquivo anterior (senha mudou?):", e)
 
     novo = {"avisos": []}
-    for nome, fn in (("suap", suap_boletim), ("moodle", moodle)):
+    for nome, fn in (("suap", suap_auto), ("moodle", moodle)):
         try:
             dados, erro = fn()
         except Exception as e:
@@ -276,6 +407,7 @@ def main():
         "suap_ok": bool((novo.get("suap") or {}).get("disciplinas")),
         "moodle_ok": bool(novo.get("moodle")),
         "avisos": novo["avisos"],
+        "estrutura_campos": ESTRUTURA,
     }, open(STATUS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     comparar = lambda o: hashlib.sha256(json.dumps({k: o.get(k) for k in ("suap", "moodle")}, sort_keys=True).encode()).hexdigest()

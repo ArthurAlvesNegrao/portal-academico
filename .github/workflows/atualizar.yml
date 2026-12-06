@@ -28,6 +28,7 @@ jobs:
           SUAP_SENHA: ${{ secrets.SUAP_SENHA }}
           MOODLE_USUARIO: ${{ secrets.MOODLE_USUARIO }}
           MOODLE_SENHA: ${{ secrets.MOODLE_SENHA }}
+          MOODLE_TOKEN: ${{ secrets.MOODLE_TOKEN }}
           PORTAL_SENHA: ${{ secrets.PORTAL_SENHA }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
