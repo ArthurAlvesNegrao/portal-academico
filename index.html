@@ -796,7 +796,8 @@ function renderInicio(){
 
 /* ---------- start ---------- */
 (async()=>{
-  const [enc,t,p,l]=await Promise.all([j('data/academico.enc.json'),j('data/tarefas.json'),j('data/projetos.json'),j('data/links.json')]);
+  const RAW='https://raw.githubusercontent.com/ArthurAlvesNegrao/portal-academico/main/';
+  const [enc,t,p,l]=await Promise.all([j(RAW+'data/academico.enc.json').then(x=>x||j('data/academico.enc.json')),j('data/tarefas.json'),j('data/projetos.json'),j('data/links.json')]);
   TAREFAS=t?.tarefas||[]; PROJ=p?.projetos||[]; LINKS=l?.links||[];
   renderProjetos(); renderAgenda(); renderTarefas(); renderLinks(); renderSim(); renderInicio();
   await carregarAcad(enc);
