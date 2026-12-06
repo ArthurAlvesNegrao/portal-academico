@@ -78,6 +78,55 @@ def _num(x):
         return None
 
 
+def _norm(x):
+    return str(x or "").strip().lower()
+
+
+def _lista(x):
+    if isinstance(x, dict):
+        return x.get("results") or x.get("data") or []
+    return x or []
+
+
+def suap_diarios(tok, ano, per):
+    """Professores, local, aulas lançadas e materiais de cada disciplina (turmas virtuais)."""
+    out = {}
+    try:
+        turmas = _lista(suap_get(f"/api/v2/minhas-informacoes/turmas-virtuais/{ano}/{per}/", tok))
+    except Exception as e:
+        print("Turmas virtuais indisponíveis:", e)
+        return out
+    for t in turmas:
+        tid = t.get("id")
+        try:
+            det = suap_get(f"/api/v2/minhas-informacoes/turma-virtual/{tid}/", tok)
+        except Exception as e:
+            print("Turma", tid, e)
+            continue
+        profs = []
+        for p in _lista(det.get("professores")):
+            profs.append(p.get("nome") if isinstance(p, dict) else str(p))
+        locais = []
+        for l in _lista(det.get("locais_de_aula")):
+            locais.append(l if isinstance(l, str) else (l.get("descricao") or l.get("nome") or str(l)))
+        aulas = []
+        for a in _lista(det.get("aulas")):
+            aulas.append({"data": a.get("data"), "qtd": a.get("quantidade"), "faltas": a.get("faltas"),
+                          "conteudo": a.get("conteudo"), "etapa": a.get("etapa")})
+        aulas.sort(key=lambda a: str(a.get("data") or ""), reverse=True)
+        mats = []
+        for m in _lista(det.get("materiais_de_aula")):
+            url = m.get("url") or ""
+            if url.startswith("/"):
+                url = SUAP + url
+            mats.append({"descricao": m.get("descricao"), "url": url, "data": m.get("data_vinculacao")})
+        info = {"professores": profs, "locais": locais, "aulas": aulas[:60], "materiais": mats,
+                "ultima_aula": aulas[0]["data"] if aulas else None}
+        out[str(det.get("codigo") or t.get("codigo") or tid)] = info
+        out[_norm(det.get("componente_curricular") or t.get("descricao") or t.get("sigla"))] = info
+    return out
+
+
 def suap_boletim():
     user, pwd = env("SUAP_USUARIO"), env("SUAP_SENHA")
     if not (user and pwd):
@@ -91,6 +140,7 @@ def suap_boletim():
         ult = periodos[-1]
         ano, per = ult.get("ano_letivo"), ult.get("periodo_letivo")
     bol = suap_get(f"/api/v2/minhas-informacoes/boletim/{ano}/{per}/", tok)
+    diarios = suap_diarios(tok, ano, per)
     if isinstance(bol, dict):
         bol = bol.get("results", bol.get("boletim", []))
     disc = []
@@ -100,8 +150,15 @@ def suap_boletim():
             if k.startswith("nota_etapa_"):
                 etapas.append({"etapa": k.replace("nota_etapa_", "N"), "valor": _num(d[k])})
         final = d.get("nota_avaliacao_final")
+        sit = str(d.get("situacao") or "").lower()
+        if sit and "cursando" not in sit and len(bol) > 1 and any("cursando" in str(x.get("situacao","")).lower() for x in bol):
+            continue  # só as matérias que você está cursando agora
+        cod = d.get("codigo_diario") or d.get("codigo")
+        diario = diarios.get(str(cod)) or diarios.get(_norm(d.get("disciplina"))) or {}
         disc.append({
-            "codigo": d.get("codigo_diario") or d.get("codigo"),
+            "codigo": cod,
+            "carga_horaria_cumprida": d.get("carga_horaria_cumprida"),
+            "diario": diario,
             "nome": d.get("disciplina") or d.get("descricao") or "Disciplina",
             "notas": etapas,
             "nota_final": _num(final),

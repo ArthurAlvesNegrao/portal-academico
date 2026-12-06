@@ -52,6 +52,15 @@
   .done .t{text-decoration:line-through;color:var(--mut)}
   iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
   .aviso{background:#2a2310;border:1px solid #5a4a1a;color:var(--warn);padding:10px 12px;border-radius:8px;margin-bottom:14px;font-size:14px}
+  .bol td,.bol th{white-space:nowrap}
+  .bol td:first-child{white-space:normal;min-width:180px}
+  .bol tr.linha{cursor:pointer}.bol tr.linha:hover td{background:var(--panel2)}
+  .det td{background:#12151b;white-space:normal}
+  .det h4{margin:10px 0 6px;font-size:13px;color:var(--mut);font-weight:600}
+  .aulas{max-height:260px;overflow:auto;font-size:13px}
+  .aulas div{padding:4px 0;border-bottom:1px dashed var(--line)}
+  .leg{font-size:12px;color:var(--mut);margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+  .scroll{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -91,8 +100,20 @@
     <h2>Notas & Simulador</h2>
     <p class="sub">Notas reais do SUAP (atualizadas a cada 30 min). Mude qualquer valor para simular — o real não é alterado.</p>
     <div id="lockbox"></div>
+    <div class="card scroll" style="margin-bottom:22px">
+      <h3>Boletim do semestre <span class="small muted">— clique na matéria para ver professor, local, aulas e materiais</span></h3>
+      <div id="boletim" class="small muted">As notas aparecem aqui depois que o verificador rodar.</div>
+      <div class="leg">
+        <span>⚠️ professor sem lançar aula há mais de 7 dias</span>
+        <span><span class="ruim">vermelho</span> = abaixo da meta</span>
+        <span><span class="atencao">amarelo</span> = perto do limite</span>
+        <span>Pode faltar = 25% das aulas previstas − faltas</span>
+      </div>
+    </div>
+    <h3 style="margin:0 0 10px">Simulador</h3>
     <div class="row" style="margin-bottom:14px">
       <label class="small muted">Média para passar <input type="number" id="meta" value="6" step="0.5" min="0" max="10"></label>
+      <label class="small muted">Frequência mínima % <input type="number" id="metaf" value="75" step="1" min="0" max="100"></label>
       <button class="g" id="reset-sim">Voltar às notas reais</button>
       <button class="g" id="add-disc">+ Disciplina manual</button>
     </div>
@@ -257,13 +278,52 @@ $('#sim').addEventListener('click',e=>{
   if(act==='del') man=man.filter(x=>x!==d);
   LS.set('disc-manuais',man); renderSim();
 });
-$('#meta').onchange=()=>{renderSim();renderInicio();};
+$('#meta').onchange=()=>{renderSim();renderBoletim();renderInicio();};
 $('#reset-sim').onclick=()=>{LS.set('sim',{});renderSim();renderInicio();};
 $('#add-disc').onclick=()=>{
   const n=prompt('Nome da disciplina'); if(!n)return;
   const man=LS.get('disc-manuais',null)??disciplinasBase().filter(d=>!d.real);
   man.push({nome:n,notas:[{etapa:'N1',valor:null},{etapa:'N2',valor:null}]}); LS.set('disc-manuais',man); renderSim();
 };
+
+
+/* ---------- BOLETIM (estilo SUAP) ---------- */
+function diasDesde(d){ if(!d) return null; const t=new Date(String(d).slice(0,10)+'T12:00'); return isNaN(t)?null:Math.floor((Date.now()-t)/864e5); }
+function dataBR(d){ if(!d) return '–'; const t=new Date(String(d).slice(0,10)+'T12:00'); return isNaN(t)?esc(d):t.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}); }
+function renderBoletim(){
+  const disc=ACAD?.suap?.disciplinas||[]; if(!disc.length) return;
+  const meta=parseFloat($('#meta').value)||6, mf=parseFloat($('#metaf').value)||75;
+  const nEt=Math.max(...disc.map(d=>(d.notas||[]).length),0);
+  const aberto=LS.get('bol-aberto',{});
+  let h=`<table class="bol"><tr><th>Disciplina</th><th>Aulas previstas</th><th>Cumpridas</th><th>Última aula lançada</th><th>Faltas</th><th>Pode faltar</th><th>Freq.</th>${Array.from({length:nEt},(_,i)=>`<th>N${i+1}</th>`).join('')}<th>Média</th></tr>`;
+  disc.forEach((d,i)=>{
+    const ch=+d.carga_horaria||null, cumpr=d.carga_horaria_cumprida, f=+d.faltas||0;
+    const lim=ch?Math.floor(ch*(1-mf/100)):null, resta=lim!=null?lim-f:null;
+    const dg=d.diario||{}, ult=dg.ultima_aula, dd=diasDesde(ult);
+    const freq=d.frequencia!=null?+d.frequencia:null;
+    h+=`<tr class="linha" data-i="${i}"><td><b>${esc(d.nome)}</b></td><td>${ch??'–'}</td><td>${cumpr??'–'}</td>
+      <td>${dataBR(ult)} ${dd!=null&&dd>7?`<span title="Sem aula lançada há ${dd} dias">⚠️</span>`:''}</td>
+      <td>${f}</td><td class="${resta==null?'':resta<0?'ruim':resta<=4?'atencao':'ok'}">${resta??'–'}${lim!=null?` <span class="muted">/ ${lim}</span>`:''}</td>
+      <td class="${freq==null?'':freq<mf?'ruim':freq<mf+5?'atencao':'ok'}">${freq!=null?fmt(freq)+'%':'–'}</td>
+      ${Array.from({length:nEt},(_,k)=>{const v=d.notas?.[k]?.valor;return `<td class="${v==null?'muted':v>=meta?'':'ruim'}">${fmt(v)}</td>`}).join('')}
+      <td class="${d.media==null?'muted':d.media>=meta?'ok':'ruim'}"><b>${fmt(d.media)}</b></td></tr>`;
+    if(aberto[d.nome]){
+      h+=`<tr class="det"><td colspan="${8+nEt}">
+        <div class="row" style="gap:28px;align-items:flex-start">
+          <div><h4>Professor(es)</h4>${(dg.professores||[]).map(esc).join('<br>')||'–'}</div>
+          <div><h4>Local de aula</h4>${(dg.locais||[]).map(esc).join('<br>')||'–'}</div>
+          <div style="flex:1;min-width:240px"><h4>Materiais de aula</h4>${(dg.materiais||[]).map(m=>`<div><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.descricao||'material')}</a> <span class="muted">${dataBR(m.data)}</span></div>`).join('')||'<span class="muted">nenhum</span>'}</div>
+        </div>
+        <h4>Aulas ministradas</h4>
+        <div class="aulas">${(dg.aulas||[]).map(a=>`<div><b>${dataBR(a.data)}</b> · ${a.qtd??'?'} aula(s)${a.faltas?` · <span class="ruim">${a.faltas} falta(s)</span>`:''} — ${esc(a.conteudo||'')}</div>`).join('')||'<span class="muted">Sem aulas lançadas (ou o SUAP não liberou esse dado).</span>'}</div>
+      </td></tr>`;
+    }
+  });
+  $('#boletim').innerHTML=h+'</table>';
+}
+$('#boletim').addEventListener('click',e=>{const tr=e.target.closest('tr.linha'); if(!tr)return;
+  const d=ACAD.suap.disciplinas[+tr.dataset.i], a=LS.get('bol-aberto',{}); a[d.nome]=!a[d.nome]; LS.set('bol-aberto',a); renderBoletim();});
+$('#metaf').onchange=()=>{renderBoletim();renderInicio();};
 
 /* ---------- TAREFAS ---------- */
 function todasTarefas(){
@@ -340,7 +400,7 @@ function renderInicio(){
   TAREFAS=t?.tarefas||[]; PROJ=p?.projetos||[]; LINKS=l?.links||[];
   renderProjetos(); renderAgenda(); renderTarefas(); renderLinks(); renderSim(); renderInicio();
   await carregarAcad(enc);
-  renderTarefas(); renderLinks(); renderSim(); renderInicio();
+  renderTarefas(); renderLinks(); renderSim(); renderBoletim(); renderInicio();
 })();
 </script>
 </body>
