@@ -269,6 +269,15 @@ def main():
         # se falhou, mantém os dados anteriores em vez de apagar
         novo[nome] = dados if dados is not None else (antigo or {}).get(nome)
 
+    # status público (sem notas): só pra diagnosticar se o SUAP/Moodle responderam
+    STATUS = os.path.join(os.path.dirname(ARQ), "status.json")
+    json.dump({
+        "verificado_em": datetime.now(BRT).strftime("%d/%m/%Y %H:%M"),
+        "suap_ok": bool((novo.get("suap") or {}).get("disciplinas")),
+        "moodle_ok": bool(novo.get("moodle")),
+        "avisos": novo["avisos"],
+    }, open(STATUS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
     comparar = lambda o: hashlib.sha256(json.dumps({k: o.get(k) for k in ("suap", "moodle")}, sort_keys=True).encode()).hexdigest()
     if antigo and comparar(antigo) == comparar(novo) and antigo.get("avisos") == novo["avisos"]:
         print("Nada mudou.")

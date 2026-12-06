@@ -1,398 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="ifsp">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("tema")||"ifsp"}catch(e){}</script>
+<script>try{var R=document.documentElement;R.dataset.theme=localStorage.getItem("tema")||"ifsp";R.dataset.effects=localStorage.getItem("efeitos")||"on"}catch(e){}</script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal Acadêmico — Arthur</title>
+<link rel="stylesheet" href="temas/tokens.css">
+<link rel="stylesheet" href="temas/effects.css">
+<script src="temas/themes.js" defer></script>
 <style>
-  /* ===== Temas (do Lovable) — troca pelo seletor no topo ===== */
-/* IFSP Campinas · Engenharia Elétrica */
-:root,
-:root[data-theme="ifsp"],
-:root.theme-ifsp {
-  color-scheme: light;
-  --background: oklch(0.975 0.009 155);
-  --foreground: oklch(0.23 0.018 155);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.23 0.018 155);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.23 0.018 155);
-  --primary: oklch(0.46 0.14 145);
-  --primary-foreground: oklch(0.99 0.004 145);
-  --secondary: oklch(0.93 0.03 145);
-  --secondary-foreground: oklch(0.23 0.018 155);
-  --muted: oklch(0.93 0.03 145);
-  --muted-foreground: oklch(0.46 0.027 155);
-  --accent: oklch(0.51 0.20 27);
-  --accent-foreground: oklch(0.99 0.004 80);
-  --border: oklch(0.85 0.027 145);
-  --input: oklch(0.85 0.027 145);
-  --ring: oklch(0.46 0.14 145);
-  --destructive: oklch(0.54 0.20 27);
-  --destructive-foreground: oklch(0.99 0.004 27);
-  --success: oklch(0.43 0.12 150);
-  --success-foreground: oklch(0.99 0.005 150);
-  --warning: oklch(0.48 0.105 70);
-  --warning-foreground: oklch(0.99 0.005 85);
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.23 0.018 155);
-  --sidebar-primary: oklch(0.46 0.14 145);
-  --sidebar-primary-foreground: oklch(0.99 0.004 145);
-  --sidebar-accent: oklch(0.93 0.03 145);
-  --sidebar-accent-foreground: oklch(0.23 0.018 155);
-  --sidebar-border: oklch(0.85 0.027 145);
-  --sidebar-ring: oklch(0.46 0.14 145);
-  --chart-1: oklch(0.57 0.16 145);
-  --chart-2: oklch(0.56 0.19 27);
-  --chart-3: oklch(0.63 0.12 220);
-  --chart-4: oklch(0.74 0.15 85);
-  --chart-5: oklch(0.55 0.10 180);
-  --radius: 0.5rem;
-  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-display-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.06);
-  --theme-image: none;
-  --theme-decoration: none;
-}
-
-/* Natal · pinheiro, vinho e dourado */
-:root[data-theme="natal"],
-:root.theme-natal {
-  color-scheme: dark;
-  --background: oklch(0.18 0.028 160);
-  --foreground: oklch(0.95 0.025 85);
-  --card: oklch(0.235 0.035 160);
-  --card-foreground: oklch(0.95 0.025 85);
-  --popover: oklch(0.235 0.035 160);
-  --popover-foreground: oklch(0.95 0.025 85);
-  --primary: oklch(0.57 0.19 25);
-  --primary-foreground: oklch(0.99 0.005 85);
-  --secondary: oklch(0.30 0.05 160);
-  --secondary-foreground: oklch(0.95 0.025 85);
-  --muted: oklch(0.30 0.05 160);
-  --muted-foreground: oklch(0.76 0.036 155);
-  --accent: oklch(0.81 0.13 85);
-  --accent-foreground: oklch(0.17 0.018 80);
-  --border: oklch(0.36 0.038 160);
-  --input: oklch(0.36 0.038 160);
-  --ring: oklch(0.57 0.19 25);
-  --destructive: oklch(0.70 0.19 27);
-  --destructive-foreground: oklch(0.99 0.004 27);
-  --success: oklch(0.75 0.12 150);
-  --success-foreground: oklch(0.17 0.02 150);
-  --warning: oklch(0.82 0.13 85);
-  --warning-foreground: oklch(0.18 0.024 85);
-  --sidebar: oklch(0.235 0.035 160);
-  --sidebar-foreground: oklch(0.95 0.025 85);
-  --sidebar-primary: oklch(0.57 0.19 25);
-  --sidebar-primary-foreground: oklch(0.99 0.005 85);
-  --sidebar-accent: oklch(0.30 0.05 160);
-  --sidebar-accent-foreground: oklch(0.95 0.025 85);
-  --sidebar-border: oklch(0.36 0.038 160);
-  --sidebar-ring: oklch(0.57 0.19 25);
-  --chart-1: oklch(0.65 0.19 25);
-  --chart-2: oklch(0.69 0.12 155);
-  --chart-3: oklch(0.81 0.13 85);
-  --chart-4: oklch(0.78 0.06 230);
-  --chart-5: oklch(0.75 0.1 45);
-  --radius: 0.5rem;
-  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-display-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
-  --theme-image: none;
-  --theme-decoration: none;
-}
-
-/* Red Dead Redemption 2 · Arthur Morgan, couro e vermelho intenso */
-:root[data-theme="rdr2"],
-:root.theme-rdr2 {
-  color-scheme: dark;
-  --background: oklch(0.16 0.014 35);
-  --foreground: oklch(0.94 0.025 75);
-  --card: oklch(0.215 0.02 35);
-  --card-foreground: oklch(0.94 0.025 75);
-  --popover: oklch(0.215 0.02 35);
-  --popover-foreground: oklch(0.94 0.025 75);
-  --primary: oklch(0.57 0.21 27);
-  --primary-foreground: oklch(0.99 0.004 75);
-  --secondary: oklch(0.29 0.029 55);
-  --secondary-foreground: oklch(0.94 0.025 75);
-  --muted: oklch(0.29 0.029 55);
-  --muted-foreground: oklch(0.75 0.04 75);
-  --accent: oklch(0.77 0.09 75);
-  --accent-foreground: oklch(0.99 0.004 80);
-  --border: oklch(0.35 0.032 55);
-  --input: oklch(0.35 0.032 55);
-  --ring: oklch(0.57 0.21 27);
-  --destructive: oklch(0.70 0.19 27);
-  --destructive-foreground: oklch(0.99 0.004 27);
-  --success: oklch(0.75 0.12 150);
-  --success-foreground: oklch(0.17 0.02 150);
-  --warning: oklch(0.82 0.13 85);
-  --warning-foreground: oklch(0.18 0.024 85);
-  --sidebar: oklch(0.215 0.02 35);
-  --sidebar-foreground: oklch(0.94 0.025 75);
-  --sidebar-primary: oklch(0.57 0.21 27);
-  --sidebar-primary-foreground: oklch(0.99 0.004 75);
-  --sidebar-accent: oklch(0.29 0.029 55);
-  --sidebar-accent-foreground: oklch(0.94 0.025 75);
-  --sidebar-border: oklch(0.35 0.032 55);
-  --sidebar-ring: oklch(0.57 0.21 27);
-  --chart-1: oklch(0.60 0.22 27);
-  --chart-2: oklch(0.77 0.09 75);
-  --chart-3: oklch(0.64 0.06 155);
-  --chart-4: oklch(0.64 0.08 230);
-  --chart-5: oklch(0.74 0.08 45);
-  --radius: 0.5rem;
-  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-display-font: Georgia, "Times New Roman", serif;
-  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
-  --theme-image: none;
-  --theme-decoration: none;
-}
-
-/* Dark Souls · cinzas, ferro e brasa */
-:root[data-theme="dark-souls"],
-:root.theme-dark-souls {
-  color-scheme: dark;
-  --background: oklch(0.145 0.008 70);
-  --foreground: oklch(0.91 0.016 80);
-  --card: oklch(0.205 0.013 70);
-  --card-foreground: oklch(0.91 0.016 80);
-  --popover: oklch(0.205 0.013 70);
-  --popover-foreground: oklch(0.91 0.016 80);
-  --primary: oklch(0.74 0.16 55);
-  --primary-foreground: oklch(0.16 0.02 55);
-  --secondary: oklch(0.28 0.015 70);
-  --secondary-foreground: oklch(0.91 0.016 80);
-  --muted: oklch(0.28 0.015 70);
-  --muted-foreground: oklch(0.72 0.025 80);
-  --accent: oklch(0.63 0.15 30);
-  --accent-foreground: oklch(0.17 0.018 80);
-  --border: oklch(0.34 0.018 70);
-  --input: oklch(0.34 0.018 70);
-  --ring: oklch(0.74 0.16 55);
-  --destructive: oklch(0.70 0.19 27);
-  --destructive-foreground: oklch(0.99 0.004 27);
-  --success: oklch(0.75 0.12 150);
-  --success-foreground: oklch(0.17 0.02 150);
-  --warning: oklch(0.82 0.13 85);
-  --warning-foreground: oklch(0.18 0.024 85);
-  --sidebar: oklch(0.205 0.013 70);
-  --sidebar-foreground: oklch(0.91 0.016 80);
-  --sidebar-primary: oklch(0.74 0.16 55);
-  --sidebar-primary-foreground: oklch(0.16 0.02 55);
-  --sidebar-accent: oklch(0.28 0.015 70);
-  --sidebar-accent-foreground: oklch(0.91 0.016 80);
-  --sidebar-border: oklch(0.34 0.018 70);
-  --sidebar-ring: oklch(0.74 0.16 55);
-  --chart-1: oklch(0.74 0.16 55);
-  --chart-2: oklch(0.63 0.15 30);
-  --chart-3: oklch(0.69 0.035 230);
-  --chart-4: oklch(0.70 0.10 90);
-  --chart-5: oklch(0.58 0.06 155);
-  --radius: 0.5rem;
-  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-display-font: Georgia, "Times New Roman", serif;
-  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
-  --theme-image: none;
-  --theme-decoration: none;
-}
-
-/* Elden Ring · ouro antigo e verde espectral */
-:root[data-theme="elden-ring"],
-:root.theme-elden-ring {
-  color-scheme: dark;
-  --background: oklch(0.17 0.026 165);
-  --foreground: oklch(0.93 0.031 90);
-  --card: oklch(0.23 0.028 165);
-  --card-foreground: oklch(0.93 0.031 90);
-  --popover: oklch(0.23 0.028 165);
-  --popover-foreground: oklch(0.93 0.031 90);
-  --primary: oklch(0.80 0.12 90);
-  --primary-foreground: oklch(0.20 0.03 165);
-  --secondary: oklch(0.30 0.035 165);
-  --secondary-foreground: oklch(0.93 0.031 90);
-  --muted: oklch(0.30 0.035 165);
-  --muted-foreground: oklch(0.76 0.04 125);
-  --accent: oklch(0.72 0.10 155);
-  --accent-foreground: oklch(0.17 0.018 80);
-  --border: oklch(0.39 0.04 135);
-  --input: oklch(0.39 0.04 135);
-  --ring: oklch(0.80 0.12 90);
-  --destructive: oklch(0.70 0.19 27);
-  --destructive-foreground: oklch(0.99 0.004 27);
-  --success: oklch(0.75 0.12 150);
-  --success-foreground: oklch(0.17 0.02 150);
-  --warning: oklch(0.82 0.13 85);
-  --warning-foreground: oklch(0.18 0.024 85);
-  --sidebar: oklch(0.23 0.028 165);
-  --sidebar-foreground: oklch(0.93 0.031 90);
-  --sidebar-primary: oklch(0.80 0.12 90);
-  --sidebar-primary-foreground: oklch(0.20 0.03 165);
-  --sidebar-accent: oklch(0.30 0.035 165);
-  --sidebar-accent-foreground: oklch(0.93 0.031 90);
-  --sidebar-border: oklch(0.39 0.04 135);
-  --sidebar-ring: oklch(0.80 0.12 90);
-  --chart-1: oklch(0.80 0.12 90);
-  --chart-2: oklch(0.72 0.10 155);
-  --chart-3: oklch(0.68 0.075 220);
-  --chart-4: oklch(0.67 0.13 35);
-  --chart-5: oklch(0.78 0.075 70);
-  --radius: 0.5rem;
-  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-display-font: Georgia, "Times New Roman", serif;
-  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
-  --theme-image: none;
-  --theme-decoration: none;
-}
-
-/* Phantom Blade · wuxia chinês, tinta, jade e carmim */
-:root[data-theme="phantom-blade"],
-:root.theme-phantom-blade {
-  color-scheme: dark;
-  --background: oklch(0.17 0.012 220);
-  --foreground: oklch(0.92 0.015 100);
-  --card: oklch(0.235 0.016 220);
-  --card-foreground: oklch(0.92 0.015 100);
-  --popover: oklch(0.235 0.016 220);
-  --popover-foreground: oklch(0.92 0.015 100);
-  --primary: oklch(0.72 0.10 170);
-  --primary-foreground: oklch(0.16 0.018 170);
-  --secondary: oklch(0.29 0.021 220);
-  --secondary-foreground: oklch(0.92 0.015 100);
-  --muted: oklch(0.29 0.021 220);
-  --muted-foreground: oklch(0.74 0.025 200);
-  --accent: oklch(0.65 0.19 25);
-  --accent-foreground: oklch(0.99 0.004 80);
-  --border: oklch(0.37 0.025 200);
-  --input: oklch(0.37 0.025 200);
-  --ring: oklch(0.72 0.10 170);
-  --destructive: oklch(0.70 0.19 27);
-  --destructive-foreground: oklch(0.99 0.004 27);
-  --success: oklch(0.75 0.12 150);
-  --success-foreground: oklch(0.17 0.02 150);
-  --warning: oklch(0.82 0.13 85);
-  --warning-foreground: oklch(0.18 0.024 85);
-  --sidebar: oklch(0.235 0.016 220);
-  --sidebar-foreground: oklch(0.92 0.015 100);
-  --sidebar-primary: oklch(0.72 0.10 170);
-  --sidebar-primary-foreground: oklch(0.16 0.018 170);
-  --sidebar-accent: oklch(0.29 0.021 220);
-  --sidebar-accent-foreground: oklch(0.92 0.015 100);
-  --sidebar-border: oklch(0.37 0.025 200);
-  --sidebar-ring: oklch(0.72 0.10 170);
-  --chart-1: oklch(0.72 0.10 170);
-  --chart-2: oklch(0.65 0.19 25);
-  --chart-3: oklch(0.77 0.09 85);
-  --chart-4: oklch(0.70 0.065 230);
-  --chart-5: oklch(0.79 0.025 100);
-  --radius: 0.5rem;
-  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-display-font: Georgia, "Times New Roman", serif;
-  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
-  --theme-image: none;
-  --theme-decoration: none;
-}
-
-/* Ghost of Tsushima · paisagens japonesas, névoa, bambu e bordo */
-:root[data-theme="ghost-of-tsushima"],
-:root.theme-ghost-of-tsushima {
-  color-scheme: light;
-  --background: oklch(0.965 0.012 160);
-  --foreground: oklch(0.25 0.026 160);
-  --card: oklch(0.99 0.005 160);
-  --card-foreground: oklch(0.25 0.026 160);
-  --popover: oklch(0.99 0.005 160);
-  --popover-foreground: oklch(0.25 0.026 160);
-  --primary: oklch(0.43 0.075 165);
-  --primary-foreground: oklch(0.99 0.007 160);
-  --secondary: oklch(0.91 0.029 160);
-  --secondary-foreground: oklch(0.25 0.026 160);
-  --muted: oklch(0.91 0.029 160);
-  --muted-foreground: oklch(0.46 0.028 165);
-  --accent: oklch(0.52 0.19 28);
-  --accent-foreground: oklch(0.99 0.004 80);
-  --border: oklch(0.82 0.028 165);
-  --input: oklch(0.82 0.028 165);
-  --ring: oklch(0.43 0.075 165);
-  --destructive: oklch(0.54 0.20 27);
-  --destructive-foreground: oklch(0.99 0.004 27);
-  --success: oklch(0.43 0.12 150);
-  --success-foreground: oklch(0.99 0.005 150);
-  --warning: oklch(0.48 0.105 70);
-  --warning-foreground: oklch(0.99 0.005 85);
-  --sidebar: oklch(0.99 0.005 160);
-  --sidebar-foreground: oklch(0.25 0.026 160);
-  --sidebar-primary: oklch(0.43 0.075 165);
-  --sidebar-primary-foreground: oklch(0.99 0.007 160);
-  --sidebar-accent: oklch(0.91 0.029 160);
-  --sidebar-accent-foreground: oklch(0.25 0.026 160);
-  --sidebar-border: oklch(0.82 0.028 165);
-  --sidebar-ring: oklch(0.43 0.075 165);
-  --chart-1: oklch(0.43 0.075 165);
-  --chart-2: oklch(0.52 0.19 28);
-  --chart-3: oklch(0.61 0.08 215);
-  --chart-4: oklch(0.71 0.12 85);
-  --chart-5: oklch(0.65 0.11 130);
-  --radius: 0.5rem;
-  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-display-font: Georgia, "Times New Roman", serif;
-  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.06);
-  --theme-image: none;
-  --theme-decoration: none;
-}
-
-/* BMW M3 Competition · carbono e cores BMW M */
-:root[data-theme="m3-competition"],
-:root.theme-m3-competition {
-  color-scheme: dark;
-  --background: oklch(0.15 0.008 250);
-  --foreground: oklch(0.95 0.009 250);
-  --card: oklch(0.215 0.012 250);
-  --card-foreground: oklch(0.95 0.009 250);
-  --popover: oklch(0.215 0.012 250);
-  --popover-foreground: oklch(0.95 0.009 250);
-  --primary: oklch(0.72 0.14 230);
-  --primary-foreground: oklch(0.15 0.02 250);
-  --secondary: oklch(0.29 0.018 250);
-  --secondary-foreground: oklch(0.95 0.009 250);
-  --muted: oklch(0.29 0.018 250);
-  --muted-foreground: oklch(0.74 0.024 250);
-  --accent: oklch(0.66 0.22 25);
-  --accent-foreground: oklch(0.99 0.004 80);
-  --border: oklch(0.36 0.025 250);
-  --input: oklch(0.36 0.025 250);
-  --ring: oklch(0.72 0.14 230);
-  --destructive: oklch(0.70 0.19 27);
-  --destructive-foreground: oklch(0.99 0.004 27);
-  --success: oklch(0.75 0.12 150);
-  --success-foreground: oklch(0.17 0.02 150);
-  --warning: oklch(0.82 0.13 85);
-  --warning-foreground: oklch(0.18 0.024 85);
-  --sidebar: oklch(0.215 0.012 250);
-  --sidebar-foreground: oklch(0.95 0.009 250);
-  --sidebar-primary: oklch(0.72 0.14 230);
-  --sidebar-primary-foreground: oklch(0.15 0.02 250);
-  --sidebar-accent: oklch(0.29 0.018 250);
-  --sidebar-accent-foreground: oklch(0.95 0.009 250);
-  --sidebar-border: oklch(0.36 0.025 250);
-  --sidebar-ring: oklch(0.72 0.14 230);
-  --chart-1: oklch(0.72 0.14 230);
-  --chart-2: oklch(0.55 0.19 265);
-  --chart-3: oklch(0.66 0.22 25);
-  --chart-4: oklch(0.77 0.12 155);
-  --chart-5: oklch(0.80 0.11 85);
-  --radius: 0.5rem;
-  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-display-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
-  --theme-image: none;
-  --theme-decoration: none;
-  --theme-decoration: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--foreground) 4%, transparent) 5px 6px);
-}
-
   /* ponte: variáveis do portal -> tokens do tema */
   :root{
     --bg:var(--background); --panel:var(--card); --panel2:var(--secondary); --line:var(--border);
@@ -409,7 +25,7 @@
   nav button{background:none;border:0;color:var(--mut);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
   nav button:hover{background:var(--panel)}
   nav button.on{background:var(--primary);color:var(--primary-foreground)}
-  .upd{margin-left:auto;color:var(--mut);font-size:13px}
+  .upd{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
   main{max-width:1150px;margin:0 auto;padding:24px}
   section{display:none} section.on{display:block}
   h2{font-size:20px;margin:0 0 4px} .sub{color:var(--mut);margin:0 0 20px;font-size:14px}
@@ -451,10 +67,16 @@
   .aulas div{padding:4px 0;border-bottom:1px dashed var(--line)}
   .leg{font-size:12px;color:var(--mut);margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
   .scroll{overflow-x:auto}
+  .scene{border-radius:var(--r);margin-bottom:22px;box-shadow:var(--theme-shadow)}
+  .scene-copy h1{white-space:pre-line;color:var(--hero-ink)}
+  .scene-copy p,.scene-tag{color:var(--hero-ink)}
+  .logo{height:34px;width:auto;display:block}
+  .fx{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 </style>
 </head>
 <body>
 <header>
+  <img class="logo" data-ifsp-logo src="temas/assets/ifsp-light.png" alt="IFSP Câmpus Campinas">
   <h1>Portal <span>Acadêmico</span></h1>
   <nav id="nav">
     <button data-s="inicio" class="on">Início</button>
@@ -465,7 +87,8 @@
     <button data-s="arquivos">Arquivos</button>
   </nav>
   <div class="upd" id="upd">—</div>
-  <select id="tema" title="Tema">
+  <label class="fx"><input type="checkbox" id="efeitos" data-effects-toggle checked> efeitos</label>
+  <select id="tema" data-theme-select title="Tema">
     <option value="ifsp">IFSP Campinas</option><option value="natal">Natal</option><option value="rdr2">Red Dead 2</option>
     <option value="dark-souls">Dark Souls</option><option value="elden-ring">Elden Ring</option><option value="phantom-blade">Phantom Blade</option>
     <option value="ghost-of-tsushima">Ghost of Tsushima</option><option value="m3-competition">M3 Competition</option>
@@ -475,14 +98,23 @@
 <main>
   <!-- INÍCIO -->
   <section id="inicio" class="on">
+    <div class="scene theme-enter">
+      <canvas data-theme-canvas aria-hidden="true"></canvas>
+      <div class="scene-copy">
+        <div class="scene-tag" data-scene-tag></div>
+        <h1 data-scene-title></h1>
+        <p data-scene-description></p>
+      </div>
+      <div class="scene-foot" data-scene-foot></div>
+    </div>
     <h2>Olá, Arthur</h2>
     <p class="sub">Engenharia Elétrica — IFSP Campinas · média para aprovação: <b>6,0</b> · frequência mínima: <b>75%</b></p>
     <div id="avisos"></div>
     <div class="kpis">
-      <div class="card kpi"><div class="n" id="k-disc">—</div><div class="l">disciplinas no semestre</div></div>
-      <div class="card kpi"><div class="n" id="k-risco">—</div><div class="l">abaixo da média 6</div></div>
-      <div class="card kpi"><div class="n" id="k-tar">—</div><div class="l">tarefas abertas</div></div>
-      <div class="card kpi"><div class="n" id="k-prox">—</div><div class="l">próximo prazo</div></div>
+      <div class="card kpi stat-card"><div class="n" id="k-disc">—</div><div class="l">disciplinas no semestre</div></div>
+      <div class="card kpi stat-card"><div class="n" id="k-risco">—</div><div class="l">abaixo da média 6</div></div>
+      <div class="card kpi stat-card"><div class="n" id="k-tar">—</div><div class="l">tarefas abertas</div></div>
+      <div class="card kpi stat-card"><div class="n" id="k-prox">—</div><div class="l">próximo prazo</div></div>
     </div>
     <div class="grid">
       <div class="card"><h3>Próximas entregas</h3><div id="ini-tarefas" class="small muted">—</div></div>
@@ -526,7 +158,7 @@
         <input id="nt-prazo" type="datetime-local">
         <select id="nt-pri"><option value="alta">Alta</option><option value="media" selected>Média</option><option value="baixa">Baixa</option></select>
         <input id="nt-arq" placeholder="Link do arquivo (opcional)" style="width:200px">
-        <button class="b" id="nt-add">Adicionar</button>
+        <button class="b btn-primary" id="nt-add">Adicionar</button>
       </div>
     </div>
     <div class="row" style="margin-bottom:10px">
@@ -578,7 +210,9 @@ let ACAD = null, TAREFAS = [], PROJ = [], LINKS = [];
 
 /* tema */
 $('#tema').value=document.documentElement.dataset.theme;
-$('#tema').onchange=e=>{document.documentElement.dataset.theme=e.target.value;try{localStorage.setItem('tema',e.target.value)}catch{}};
+$('#tema').addEventListener('change',e=>{try{localStorage.setItem('tema',e.target.value)}catch{}});
+$('#efeitos').checked=document.documentElement.dataset.effects!=='off';
+$('#efeitos').addEventListener('change',e=>{try{localStorage.setItem('efeitos',e.target.checked?'on':'off')}catch{}});
 /* navegação */
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
@@ -605,7 +239,7 @@ async function carregarAcad(enc){
   const salva = LS.get('portal-senha',null);
   if(salva){ try{ ACAD = await decifrar(enc,salva); box.innerHTML=''; return; }catch{ LS.set('portal-senha',null);} }
   box.innerHTML=`<div class="card lock"><h3>🔒 Notas protegidas</h3><p class="small muted">Digite a senha do portal (o secret PORTAL_SENHA).</p>
-    <div class="row" style="justify-content:center"><input type="password" id="pw" placeholder="Senha"><button class="b" id="pw-ok">Abrir</button></div>
+    <div class="row" style="justify-content:center"><input type="password" id="pw" placeholder="Senha"><button class="b btn-primary" id="pw-ok">Abrir</button></div>
     <label class="small muted"><input type="checkbox" id="pw-lem" checked> lembrar neste navegador</label><div id="pw-err" class="small ruim"></div></div>`;
   return new Promise(res=>{
     const go=async()=>{try{ACAD=await decifrar(enc,$('#pw').value); if($('#pw-lem').checked) LS.set('portal-senha',$('#pw').value); box.innerHTML=''; res();}catch{ $('#pw-err').textContent='Senha errada.'; }};

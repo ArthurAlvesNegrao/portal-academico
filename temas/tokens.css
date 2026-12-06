@@ -1,0 +1,494 @@
+/* IFSP Campinas · Engenharia Elétrica */
+:root,
+:root[data-theme="ifsp"],
+:root.theme-ifsp {
+  color-scheme: light;
+  --background: oklch(0.975 0.009 155);
+  --foreground: oklch(0.23 0.018 155);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23 0.018 155);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.23 0.018 155);
+  --primary: oklch(0.46 0.14 145);
+  --primary-foreground: oklch(0.99 0.004 145);
+  --secondary: oklch(0.93 0.03 145);
+  --secondary-foreground: oklch(0.23 0.018 155);
+  --muted: oklch(0.93 0.03 145);
+  --muted-foreground: oklch(0.46 0.027 155);
+  --accent: oklch(0.51 0.20 27);
+  --accent-foreground: oklch(0.99 0.004 80);
+  --border: oklch(0.85 0.027 145);
+  --input: oklch(0.85 0.027 145);
+  --ring: oklch(0.46 0.14 145);
+  --destructive: oklch(0.54 0.20 27);
+  --destructive-foreground: oklch(0.99 0.004 27);
+  --success: oklch(0.43 0.12 150);
+  --success-foreground: oklch(0.99 0.005 150);
+  --warning: oklch(0.48 0.105 70);
+  --warning-foreground: oklch(0.99 0.005 85);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.23 0.018 155);
+  --sidebar-primary: oklch(0.46 0.14 145);
+  --sidebar-primary-foreground: oklch(0.99 0.004 145);
+  --sidebar-accent: oklch(0.93 0.03 145);
+  --sidebar-accent-foreground: oklch(0.23 0.018 155);
+  --sidebar-border: oklch(0.85 0.027 145);
+  --sidebar-ring: oklch(0.46 0.14 145);
+  --chart-1: oklch(0.57 0.16 145);
+  --chart-2: oklch(0.56 0.19 27);
+  --chart-3: oklch(0.63 0.12 220);
+  --chart-4: oklch(0.74 0.15 85);
+  --chart-5: oklch(0.55 0.10 180);
+  --radius: 0.5rem;
+  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-display-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.06);
+  --theme-image: none;
+  --theme-decoration: none;
+}
+
+/* Natal · pinheiro, vinho e dourado */
+:root[data-theme="natal"],
+:root.theme-natal {
+  color-scheme: dark;
+  --background: oklch(0.18 0.028 160);
+  --foreground: oklch(0.95 0.025 85);
+  --card: oklch(0.235 0.035 160);
+  --card-foreground: oklch(0.95 0.025 85);
+  --popover: oklch(0.235 0.035 160);
+  --popover-foreground: oklch(0.95 0.025 85);
+  --primary: oklch(0.57 0.19 25);
+  --primary-foreground: oklch(0.99 0.005 85);
+  --secondary: oklch(0.30 0.05 160);
+  --secondary-foreground: oklch(0.95 0.025 85);
+  --muted: oklch(0.30 0.05 160);
+  --muted-foreground: oklch(0.76 0.036 155);
+  --accent: oklch(0.81 0.13 85);
+  --accent-foreground: oklch(0.17 0.018 80);
+  --border: oklch(0.36 0.038 160);
+  --input: oklch(0.36 0.038 160);
+  --ring: oklch(0.57 0.19 25);
+  --destructive: oklch(0.70 0.19 27);
+  --destructive-foreground: oklch(0.99 0.004 27);
+  --success: oklch(0.75 0.12 150);
+  --success-foreground: oklch(0.17 0.02 150);
+  --warning: oklch(0.82 0.13 85);
+  --warning-foreground: oklch(0.18 0.024 85);
+  --sidebar: oklch(0.235 0.035 160);
+  --sidebar-foreground: oklch(0.95 0.025 85);
+  --sidebar-primary: oklch(0.57 0.19 25);
+  --sidebar-primary-foreground: oklch(0.99 0.005 85);
+  --sidebar-accent: oklch(0.30 0.05 160);
+  --sidebar-accent-foreground: oklch(0.95 0.025 85);
+  --sidebar-border: oklch(0.36 0.038 160);
+  --sidebar-ring: oklch(0.57 0.19 25);
+  --chart-1: oklch(0.65 0.19 25);
+  --chart-2: oklch(0.69 0.12 155);
+  --chart-3: oklch(0.81 0.13 85);
+  --chart-4: oklch(0.78 0.06 230);
+  --chart-5: oklch(0.75 0.1 45);
+  --radius: 0.5rem;
+  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-display-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
+  --theme-image: none;
+  --theme-decoration: none;
+}
+
+/* Red Dead Redemption 2 · Arthur Morgan, couro e vermelho intenso */
+:root[data-theme="rdr2"],
+:root.theme-rdr2 {
+  color-scheme: dark;
+  --background: oklch(0.16 0.014 35);
+  --foreground: oklch(0.94 0.025 75);
+  --card: oklch(0.215 0.02 35);
+  --card-foreground: oklch(0.94 0.025 75);
+  --popover: oklch(0.215 0.02 35);
+  --popover-foreground: oklch(0.94 0.025 75);
+  --primary: oklch(0.57 0.21 27);
+  --primary-foreground: oklch(0.99 0.004 75);
+  --secondary: oklch(0.29 0.029 55);
+  --secondary-foreground: oklch(0.94 0.025 75);
+  --muted: oklch(0.29 0.029 55);
+  --muted-foreground: oklch(0.75 0.04 75);
+  --accent: oklch(0.77 0.09 75);
+  --accent-foreground: oklch(0.99 0.004 80);
+  --border: oklch(0.35 0.032 55);
+  --input: oklch(0.35 0.032 55);
+  --ring: oklch(0.57 0.21 27);
+  --destructive: oklch(0.70 0.19 27);
+  --destructive-foreground: oklch(0.99 0.004 27);
+  --success: oklch(0.75 0.12 150);
+  --success-foreground: oklch(0.17 0.02 150);
+  --warning: oklch(0.82 0.13 85);
+  --warning-foreground: oklch(0.18 0.024 85);
+  --sidebar: oklch(0.215 0.02 35);
+  --sidebar-foreground: oklch(0.94 0.025 75);
+  --sidebar-primary: oklch(0.57 0.21 27);
+  --sidebar-primary-foreground: oklch(0.99 0.004 75);
+  --sidebar-accent: oklch(0.29 0.029 55);
+  --sidebar-accent-foreground: oklch(0.94 0.025 75);
+  --sidebar-border: oklch(0.35 0.032 55);
+  --sidebar-ring: oklch(0.57 0.21 27);
+  --chart-1: oklch(0.60 0.22 27);
+  --chart-2: oklch(0.77 0.09 75);
+  --chart-3: oklch(0.64 0.06 155);
+  --chart-4: oklch(0.64 0.08 230);
+  --chart-5: oklch(0.74 0.08 45);
+  --radius: 0.5rem;
+  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-display-font: Georgia, "Times New Roman", serif;
+  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
+  --theme-image: none;
+  --theme-decoration: none;
+}
+
+/* Dark Souls · cinzas, ferro e brasa */
+:root[data-theme="dark-souls"],
+:root.theme-dark-souls {
+  color-scheme: dark;
+  --background: oklch(0.145 0.008 70);
+  --foreground: oklch(0.91 0.016 80);
+  --card: oklch(0.205 0.013 70);
+  --card-foreground: oklch(0.91 0.016 80);
+  --popover: oklch(0.205 0.013 70);
+  --popover-foreground: oklch(0.91 0.016 80);
+  --primary: oklch(0.74 0.16 55);
+  --primary-foreground: oklch(0.16 0.02 55);
+  --secondary: oklch(0.28 0.015 70);
+  --secondary-foreground: oklch(0.91 0.016 80);
+  --muted: oklch(0.28 0.015 70);
+  --muted-foreground: oklch(0.72 0.025 80);
+  --accent: oklch(0.63 0.15 30);
+  --accent-foreground: oklch(0.17 0.018 80);
+  --border: oklch(0.34 0.018 70);
+  --input: oklch(0.34 0.018 70);
+  --ring: oklch(0.74 0.16 55);
+  --destructive: oklch(0.70 0.19 27);
+  --destructive-foreground: oklch(0.99 0.004 27);
+  --success: oklch(0.75 0.12 150);
+  --success-foreground: oklch(0.17 0.02 150);
+  --warning: oklch(0.82 0.13 85);
+  --warning-foreground: oklch(0.18 0.024 85);
+  --sidebar: oklch(0.205 0.013 70);
+  --sidebar-foreground: oklch(0.91 0.016 80);
+  --sidebar-primary: oklch(0.74 0.16 55);
+  --sidebar-primary-foreground: oklch(0.16 0.02 55);
+  --sidebar-accent: oklch(0.28 0.015 70);
+  --sidebar-accent-foreground: oklch(0.91 0.016 80);
+  --sidebar-border: oklch(0.34 0.018 70);
+  --sidebar-ring: oklch(0.74 0.16 55);
+  --chart-1: oklch(0.74 0.16 55);
+  --chart-2: oklch(0.63 0.15 30);
+  --chart-3: oklch(0.69 0.035 230);
+  --chart-4: oklch(0.70 0.10 90);
+  --chart-5: oklch(0.58 0.06 155);
+  --radius: 0.5rem;
+  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-display-font: Georgia, "Times New Roman", serif;
+  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
+  --theme-image: none;
+  --theme-decoration: none;
+}
+
+/* Elden Ring · ouro antigo e verde espectral */
+:root[data-theme="elden-ring"],
+:root.theme-elden-ring {
+  color-scheme: dark;
+  --background: oklch(0.17 0.026 165);
+  --foreground: oklch(0.93 0.031 90);
+  --card: oklch(0.23 0.028 165);
+  --card-foreground: oklch(0.93 0.031 90);
+  --popover: oklch(0.23 0.028 165);
+  --popover-foreground: oklch(0.93 0.031 90);
+  --primary: oklch(0.80 0.12 90);
+  --primary-foreground: oklch(0.20 0.03 165);
+  --secondary: oklch(0.30 0.035 165);
+  --secondary-foreground: oklch(0.93 0.031 90);
+  --muted: oklch(0.30 0.035 165);
+  --muted-foreground: oklch(0.76 0.04 125);
+  --accent: oklch(0.72 0.10 155);
+  --accent-foreground: oklch(0.17 0.018 80);
+  --border: oklch(0.39 0.04 135);
+  --input: oklch(0.39 0.04 135);
+  --ring: oklch(0.80 0.12 90);
+  --destructive: oklch(0.70 0.19 27);
+  --destructive-foreground: oklch(0.99 0.004 27);
+  --success: oklch(0.75 0.12 150);
+  --success-foreground: oklch(0.17 0.02 150);
+  --warning: oklch(0.82 0.13 85);
+  --warning-foreground: oklch(0.18 0.024 85);
+  --sidebar: oklch(0.23 0.028 165);
+  --sidebar-foreground: oklch(0.93 0.031 90);
+  --sidebar-primary: oklch(0.80 0.12 90);
+  --sidebar-primary-foreground: oklch(0.20 0.03 165);
+  --sidebar-accent: oklch(0.30 0.035 165);
+  --sidebar-accent-foreground: oklch(0.93 0.031 90);
+  --sidebar-border: oklch(0.39 0.04 135);
+  --sidebar-ring: oklch(0.80 0.12 90);
+  --chart-1: oklch(0.80 0.12 90);
+  --chart-2: oklch(0.72 0.10 155);
+  --chart-3: oklch(0.68 0.075 220);
+  --chart-4: oklch(0.67 0.13 35);
+  --chart-5: oklch(0.78 0.075 70);
+  --radius: 0.5rem;
+  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-display-font: Georgia, "Times New Roman", serif;
+  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
+  --theme-image: none;
+  --theme-decoration: none;
+}
+
+/* Phantom Blade · wuxia chinês, tinta, jade e carmim */
+:root[data-theme="phantom-blade"],
+:root.theme-phantom-blade {
+  color-scheme: dark;
+  --background: oklch(0.17 0.012 220);
+  --foreground: oklch(0.92 0.015 100);
+  --card: oklch(0.235 0.016 220);
+  --card-foreground: oklch(0.92 0.015 100);
+  --popover: oklch(0.235 0.016 220);
+  --popover-foreground: oklch(0.92 0.015 100);
+  --primary: oklch(0.72 0.10 170);
+  --primary-foreground: oklch(0.16 0.018 170);
+  --secondary: oklch(0.29 0.021 220);
+  --secondary-foreground: oklch(0.92 0.015 100);
+  --muted: oklch(0.29 0.021 220);
+  --muted-foreground: oklch(0.74 0.025 200);
+  --accent: oklch(0.65 0.19 25);
+  --accent-foreground: oklch(0.99 0.004 80);
+  --border: oklch(0.37 0.025 200);
+  --input: oklch(0.37 0.025 200);
+  --ring: oklch(0.72 0.10 170);
+  --destructive: oklch(0.70 0.19 27);
+  --destructive-foreground: oklch(0.99 0.004 27);
+  --success: oklch(0.75 0.12 150);
+  --success-foreground: oklch(0.17 0.02 150);
+  --warning: oklch(0.82 0.13 85);
+  --warning-foreground: oklch(0.18 0.024 85);
+  --sidebar: oklch(0.235 0.016 220);
+  --sidebar-foreground: oklch(0.92 0.015 100);
+  --sidebar-primary: oklch(0.72 0.10 170);
+  --sidebar-primary-foreground: oklch(0.16 0.018 170);
+  --sidebar-accent: oklch(0.29 0.021 220);
+  --sidebar-accent-foreground: oklch(0.92 0.015 100);
+  --sidebar-border: oklch(0.37 0.025 200);
+  --sidebar-ring: oklch(0.72 0.10 170);
+  --chart-1: oklch(0.72 0.10 170);
+  --chart-2: oklch(0.65 0.19 25);
+  --chart-3: oklch(0.77 0.09 85);
+  --chart-4: oklch(0.70 0.065 230);
+  --chart-5: oklch(0.79 0.025 100);
+  --radius: 0.5rem;
+  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-display-font: Georgia, "Times New Roman", serif;
+  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
+  --theme-image: none;
+  --theme-decoration: none;
+}
+
+/* Ghost of Tsushima · paisagens japonesas, névoa, bambu e bordo */
+:root[data-theme="ghost-of-tsushima"],
+:root.theme-ghost-of-tsushima {
+  color-scheme: light;
+  --background: oklch(0.965 0.012 160);
+  --foreground: oklch(0.25 0.026 160);
+  --card: oklch(0.99 0.005 160);
+  --card-foreground: oklch(0.25 0.026 160);
+  --popover: oklch(0.99 0.005 160);
+  --popover-foreground: oklch(0.25 0.026 160);
+  --primary: oklch(0.43 0.075 165);
+  --primary-foreground: oklch(0.99 0.007 160);
+  --secondary: oklch(0.91 0.029 160);
+  --secondary-foreground: oklch(0.25 0.026 160);
+  --muted: oklch(0.91 0.029 160);
+  --muted-foreground: oklch(0.46 0.028 165);
+  --accent: oklch(0.52 0.19 28);
+  --accent-foreground: oklch(0.99 0.004 80);
+  --border: oklch(0.82 0.028 165);
+  --input: oklch(0.82 0.028 165);
+  --ring: oklch(0.43 0.075 165);
+  --destructive: oklch(0.54 0.20 27);
+  --destructive-foreground: oklch(0.99 0.004 27);
+  --success: oklch(0.43 0.12 150);
+  --success-foreground: oklch(0.99 0.005 150);
+  --warning: oklch(0.48 0.105 70);
+  --warning-foreground: oklch(0.99 0.005 85);
+  --sidebar: oklch(0.99 0.005 160);
+  --sidebar-foreground: oklch(0.25 0.026 160);
+  --sidebar-primary: oklch(0.43 0.075 165);
+  --sidebar-primary-foreground: oklch(0.99 0.007 160);
+  --sidebar-accent: oklch(0.91 0.029 160);
+  --sidebar-accent-foreground: oklch(0.25 0.026 160);
+  --sidebar-border: oklch(0.82 0.028 165);
+  --sidebar-ring: oklch(0.43 0.075 165);
+  --chart-1: oklch(0.43 0.075 165);
+  --chart-2: oklch(0.52 0.19 28);
+  --chart-3: oklch(0.61 0.08 215);
+  --chart-4: oklch(0.71 0.12 85);
+  --chart-5: oklch(0.65 0.11 130);
+  --radius: 0.5rem;
+  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-display-font: Georgia, "Times New Roman", serif;
+  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.06);
+  --theme-image: none;
+  --theme-decoration: none;
+}
+
+/* BMW M3 Competition · carbono e cores BMW M */
+:root[data-theme="m3-competition"],
+:root.theme-m3-competition {
+  color-scheme: dark;
+  --background: oklch(0.15 0.008 250);
+  --foreground: oklch(0.95 0.009 250);
+  --card: oklch(0.215 0.012 250);
+  --card-foreground: oklch(0.95 0.009 250);
+  --popover: oklch(0.215 0.012 250);
+  --popover-foreground: oklch(0.95 0.009 250);
+  --primary: oklch(0.72 0.14 230);
+  --primary-foreground: oklch(0.15 0.02 250);
+  --secondary: oklch(0.29 0.018 250);
+  --secondary-foreground: oklch(0.95 0.009 250);
+  --muted: oklch(0.29 0.018 250);
+  --muted-foreground: oklch(0.74 0.024 250);
+  --accent: oklch(0.66 0.22 25);
+  --accent-foreground: oklch(0.99 0.004 80);
+  --border: oklch(0.36 0.025 250);
+  --input: oklch(0.36 0.025 250);
+  --ring: oklch(0.72 0.14 230);
+  --destructive: oklch(0.70 0.19 27);
+  --destructive-foreground: oklch(0.99 0.004 27);
+  --success: oklch(0.75 0.12 150);
+  --success-foreground: oklch(0.17 0.02 150);
+  --warning: oklch(0.82 0.13 85);
+  --warning-foreground: oklch(0.18 0.024 85);
+  --sidebar: oklch(0.215 0.012 250);
+  --sidebar-foreground: oklch(0.95 0.009 250);
+  --sidebar-primary: oklch(0.72 0.14 230);
+  --sidebar-primary-foreground: oklch(0.15 0.02 250);
+  --sidebar-accent: oklch(0.29 0.018 250);
+  --sidebar-accent-foreground: oklch(0.95 0.009 250);
+  --sidebar-border: oklch(0.36 0.025 250);
+  --sidebar-ring: oklch(0.72 0.14 230);
+  --chart-1: oklch(0.72 0.14 230);
+  --chart-2: oklch(0.55 0.19 265);
+  --chart-3: oklch(0.66 0.22 25);
+  --chart-4: oklch(0.77 0.12 155);
+  --chart-5: oklch(0.80 0.11 85);
+  --radius: 0.5rem;
+  --theme-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-display-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-shadow: 0 6px 20px oklch(0.10 0.015 160 / 0.22);
+  --theme-image: none;
+  --theme-decoration: none;
+  --theme-decoration: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--foreground) 4%, transparent) 5px 6px);
+}
+
+/* Base: tokens compartilhados em todos os temas. */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; border-color: var(--border); }
+  html { min-height: 100%; scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--theme-font);
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { line-height: 1.2; letter-spacing: 0; overflow-wrap: anywhere; }
+  a { color: var(--primary); text-underline-offset: 4px; }
+  button, input, textarea, select { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  img { max-width: 100%; height: auto; }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+  input, textarea, select {
+    max-width: 100%; min-width: 0;
+    border: 1px solid var(--input); border-radius: 6px;
+    padding: 0.65rem 0.8rem;
+    background: var(--card); color: var(--foreground);
+  }
+  input::placeholder, textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
+  input[type="range"] { accent-color: var(--primary); padding: 0; }
+  progress { accent-color: var(--primary); width: 100%; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.8rem 1rem; text-align: start; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted-foreground); font-weight: 600; background: var(--muted); }
+}
+
+/* Componentes opcionais, com baixa especificidade para aceitar Tailwind. */
+@layer components {
+  .app-shell { min-height: 100dvh; display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+  .app-sidebar { background: var(--sidebar); color: var(--sidebar-foreground); border-right: 1px solid var(--sidebar-border); padding: 1.5rem 1rem; }
+  .app-sidebar nav { display: grid; gap: 0.35rem; }
+  .app-sidebar nav a { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.85rem; border-radius: 6px; color: var(--sidebar-foreground); text-decoration: none; overflow-wrap: anywhere; }
+  .app-sidebar nav a[aria-current="page"] { background: var(--sidebar-primary); color: var(--sidebar-primary-foreground); }
+  .app-main { min-width: 0; padding: 2rem; }
+  .app-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+  .page-title { margin: 0; font: 700 2rem/1.2 var(--theme-display-font); overflow-wrap: anywhere; }
+  .subtitle, .muted-text { color: var(--muted-foreground); }
+  .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+  .stat-card { min-width: 0; background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: 8px; padding: 1.25rem; box-shadow: var(--theme-shadow); }
+  .stat-value { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .stat-label { color: var(--muted-foreground); font-size: 0.875rem; }
+  .panel { padding-block: 1.5rem; border-bottom: 1px solid var(--border); }
+  .task-list { list-style: none; margin: 0; padding: 0; }
+  .task-item { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding: 1rem 0; overflow-wrap: anywhere; }
+  .task-item > .task-title { flex: 1 1 160px; min-width: 0; }
+  .task-item[data-completed="true"] .task-title { color: var(--muted-foreground); text-decoration: line-through; }
+  .badge { display: inline-flex; align-items: center; gap: 0.35rem; max-width: 100%; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; overflow-wrap: anywhere; background: var(--secondary); color: var(--secondary-foreground); }
+  .badge-success { background: var(--success); color: var(--success-foreground); }
+  .badge-warning { background: var(--warning); color: var(--warning-foreground); }
+  .badge-danger { background: var(--destructive); color: var(--destructive-foreground); }
+  .btn-primary, .btn-secondary, .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 44px; max-width: 100%; padding: 0.65rem 1rem;
+    border: 1px solid transparent; border-radius: 6px; text-align: center;
+    font-weight: 600; line-height: 1.3; text-decoration: none; overflow-wrap: anywhere;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-secondary { background: var(--secondary); color: var(--secondary-foreground); border-color: var(--border); }
+  .btn-ghost { background: transparent; color: var(--foreground); }
+  .theme-banner { width: 100%; aspect-ratio: 21 / 8; min-height: 160px; background-color: var(--secondary); background-image: var(--theme-image), var(--theme-decoration); background-size: cover, auto; background-position: center; border-bottom: 3px solid var(--accent); }
+  .table-scroll { overflow-x: auto; }
+  .electric-divider { height: 3px; border: 0; background: var(--primary); }
+  :root[data-theme="m3-competition"] .electric-divider,
+  :root.theme-m3-competition .electric-divider {
+    background: linear-gradient(90deg, var(--chart-1) 0 33.33%, var(--chart-2) 33.33% 66.66%, var(--chart-3) 66.66% 100%);
+  }
+  @media (hover: hover) {
+    .btn-primary:not(:disabled):hover { background: color-mix(in oklab, var(--primary) 88%, var(--foreground)); }
+    .btn-secondary:not(:disabled):hover, .btn-ghost:not(:disabled):hover { background: var(--muted); }
+    .app-sidebar nav a:not([aria-current="page"]):hover { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); }
+  }
+  @media (max-width: 760px) {
+    .app-shell { grid-template-columns: minmax(0, 1fr); }
+    .app-sidebar { border-right: 0; border-bottom: 1px solid var(--sidebar-border); padding: 1rem; }
+    .app-sidebar nav { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .app-main { padding: 1.25rem; }
+    .page-title { font-size: 1.75rem; }
+    .theme-banner { aspect-ratio: 16 / 9; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .stat-card, .btn-primary, .badge { border: 1px solid CanvasText; }
+  :focus-visible { outline-color: Highlight; }
+}
+@media print {
+  :root { --background: oklch(1 0 0); --foreground: oklch(0.20 0 0); --card: oklch(1 0 0); --card-foreground: oklch(0.20 0 0); --muted-foreground: oklch(0.40 0 0); --border: oklch(0.75 0 0); color-scheme: light; }
+  .app-shell { display: block; }
+  .app-sidebar, .theme-banner, .no-print { display: none; }
+  .app-main { padding: 0; }
+  .stat-card { box-shadow: none; break-inside: avoid; }
+}

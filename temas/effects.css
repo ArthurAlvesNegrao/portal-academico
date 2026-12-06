@@ -1,0 +1,42 @@
+/* EFEITOS v2 — carregue depois dos tokens. Todos os efeitos respeitam movimento reduzido. */
+:root { --hero-ink: oklch(.99 .005 90); --hero-shade: oklch(.10 .012 160); --fx-ink: var(--primary); --scene-image: url('./assets/ifsp.jpg'); --hero-font: 'Arial Narrow', 'Segoe UI', sans-serif; --overlay-shadow: 0 16px 50px color-mix(in oklab,var(--foreground) 10%,transparent); }
+:root[data-theme='natal'],:root.theme-natal { --scene-image: url('./assets/natal.jpg'); --fx-ink: oklch(.99 .005 90); }
+:root[data-theme='rdr2'],:root.theme-rdr2 { --scene-image: url('./assets/rdr2.jpg'); --hero-font: Georgia,serif; }
+:root[data-theme='dark-souls'],:root.theme-dark-souls { --scene-image: url('./assets/dark-souls.jpg'); --fx-ink: var(--primary); --hero-font: Georgia,serif; }
+:root[data-theme='elden-ring'],:root.theme-elden-ring { --scene-image: url('./assets/elden-ring.jpg'); --fx-ink: var(--primary); --hero-font: Georgia,serif; }
+:root[data-theme='phantom-blade'],:root.theme-phantom-blade { --scene-image: url('./assets/phantom-blade.jpg'); --fx-ink: var(--primary); --hero-font: Georgia,serif; }
+:root[data-theme='ghost-of-tsushima'],:root.theme-ghost-of-tsushima { --scene-image: url('./assets/ghost-of-tsushima.jpg'); --fx-ink: var(--accent); --hero-font: Georgia,serif; }
+:root[data-theme='m3-competition'],:root.theme-m3-competition { --scene-image: url('./assets/m3-competition.jpg'); --fx-ink: var(--primary); }
+body { transition: background-color .4s,color .4s; }
+.scene { position:relative; isolation:isolate; overflow:hidden; min-height:340px; color:var(--hero-ink); background:var(--hero-shade); }
+.scene::before { content:''; position:absolute; inset:-12px; z-index:-2; background-image:var(--scene-image); background-size:cover; background-position:center 55%; transform:translate3d(var(--scene-x,0px),var(--scene-y,0px),0) scale(1.025); transition:transform .7s ease-out; }
+.scene::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,color-mix(in oklab,var(--hero-shade) 90%,transparent),color-mix(in oklab,var(--hero-shade) 55%,transparent) 40%,transparent 75%),linear-gradient(0deg,color-mix(in oklab,var(--hero-shade) 45%,transparent),transparent 50%); }
+.theme-banner { background-image:var(--scene-image); }
+.scene canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; color:var(--fx-ink); }
+.scene-copy { position:relative; z-index:2; padding:48px; max-width:60%; }
+.scene-copy h1 { font:700 48px/1.06 var(--hero-font); margin:14px 0; max-width:450px; text-wrap:balance; }
+.scene-copy p { margin:0; font-size:14px; max-width:280px; opacity:.85; }
+.scene-tag { font:600 11px/1.5 var(--theme-font); text-transform:uppercase; letter-spacing:0; display:flex; align-items:center; gap:10px; }
+.scene-tag::before { content:''; width:24px; height:2px; background:var(--hero-ink); }
+.scene-foot { position:absolute; z-index:2; right:25px; bottom:22px; font:11px/1.4 monospace; padding:8px 12px; border:1px solid color-mix(in oklab,var(--hero-ink) 35%,transparent); }
+.electric-divider { position:relative; overflow:hidden; }
+.electric-divider::after { content:''; position:absolute; inset:0; width:35%; background:linear-gradient(90deg,transparent,var(--hero-ink),transparent); animation:current-flow 4s linear infinite; }
+@keyframes current-flow { from { transform:translateX(-110%); } to { transform:translateX(400%); } }
+.stat-card { position:relative; transition:transform .22s,box-shadow .22s,border-color .22s; }
+@media(hover:hover) { .stat-card:hover { transform:translateY(-4px); border-color:var(--primary); box-shadow:0 8px 25px color-mix(in oklab,var(--primary) 14%,transparent); } }
+.btn-primary,.btn-secondary,.btn-ghost { position:relative; overflow:hidden; transition:transform .2s,background .2s,box-shadow .2s; }
+.btn-primary::after { content:''; position:absolute; inset:-50% -120%; background:linear-gradient(110deg,transparent 40%,color-mix(in oklab,var(--primary-foreground) 23%,transparent),transparent 60%); transform:translateX(-60%); }
+.btn-primary:hover::after { transform:translateX(60%); transition:transform .7s; }
+.btn-primary:active,.btn-secondary:active { transform:scale(.97); }
+.theme-enter { animation:theme-reveal .5s ease-out; }
+@keyframes theme-reveal { from { opacity:.55; transform:translateY(8px); } to { opacity:1; transform:none; } }
+:root[data-theme='rdr2'] .scene-copy h1 { text-transform:uppercase; }
+:root[data-theme='m3-competition'] .scene-copy h1 { font-style:italic; }
+:root[data-theme='m3-competition'] .stat-card { background-image:var(--theme-decoration); }
+:root[data-theme='elden-ring'] .scene-tag { color:var(--primary); }
+:root[data-effects='off'] *, :root[data-effects='off'] *::before,:root[data-effects='off'] *::after { animation:none!important; transition:none!important; }
+:root[data-effects='off'] .scene canvas { display:none; }
+:root[data-effects='off'] .scene::before { transform:none; }
+@media(max-width:760px) { .scene { min-height:320px; } .scene-copy { padding:28px 22px; max-width:75%; } .scene-copy h1 { font-size:34px; } .scene-copy p { max-width:200px; font-size:13px; } .scene::after { background:linear-gradient(90deg,color-mix(in oklab,var(--hero-shade) 85%,transparent),color-mix(in oklab,var(--hero-shade) 45%,transparent) 65%,transparent); } .scene-foot { right:12px; bottom:12px; font-size:10px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } .scene canvas { display:none; } .scene::before { transform:none; } }
+@media print { .scene,canvas { display:none; } }
